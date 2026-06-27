@@ -1,0 +1,31 @@
+{
+  "projectName": "web-basic-starter-kit",
+  "mode": "file-router",
+  "typescript": true,
+  "packageManager": "pnpm",
+  "includeExamples": false,
+  "addOnOptions": {
+    "drizzle": {
+      "database": "postgresql"
+    }
+  },
+  "envVarValues": {
+    "VITE_CLERK_PUBLISHABLE_KEY": "pk_test_ZW5kbGVzcy1zcGFuaWVsLTcwLmNsZXJrLmFjY291bnRzLmRldiQ"
+  },
+  "git": true,
+  "install": true,
+  "routerOnly": false,
+  "version": 1,
+  "framework": "react",
+  "chosenAddOns": [
+    "biome",
+    "netlify",
+    "clerk",
+    "drizzle",
+    "tanstack-query",
+    "store",
+    "form",
+    "neon",
+    "t3env"
+  ]
+}
