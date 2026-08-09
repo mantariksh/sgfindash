@@ -109,14 +109,30 @@ For server-side checks (route loaders, server functions), see the Clerk docs on 
 - Set up social providers (Google, GitHub, etc.) under **User & Authentication → Social Connections**
 
 
-## Setting up Neon
+## Setting up MongoDB
 
-When running the `dev` command, `vite-plugin-neon-new` will identify there is not a database setup. It will then create and seed a claimable database.
+Persistence uses the official [MongoDB Node driver](https://www.mongodb.com/docs/drivers/node/current/). Point it at either a local server or a MongoDB Atlas cluster:
 
-It is the same process as [Neon Launchpad](https://neon.new).
+```bash
+# .env.local
+MONGODB_URI=mongodb://localhost:27017
+MONGODB_DB=sgfindash
+```
 
-> [!IMPORTANT]  
-> Claimable databases expire in 72 hours.
+Then create the indexes (idempotent, safe to re-run):
+
+```bash
+pnpm db:indexes
+```
+
+There are no migrations — documents are validated with Zod at the repository boundary (`src/db/schema.ts`) and the collection carries a `schemaVersion` field for when a shape change needs a backfill.
+
+### Layout
+
+- `src/db/mongo.ts` — the shared `MongoClient` (one connection pool per process, cached across HMR reloads)
+- `src/db/schema.ts` — the `plans` document schema and its Zod validators
+- `src/db/collections.ts` — typed collection accessors and index setup
+- `src/repositories/` — all data access; nothing outside this directory talks to the driver
 
 
 ## T3Env
