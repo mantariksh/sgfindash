@@ -1,25 +1,41 @@
-import { SignUpButton } from '@clerk/tanstack-react-start';
 import {
-	Alert,
+	Accordion,
 	Badge,
+	Box,
 	Button,
+	Card,
+	Grid,
 	Group,
-	NumberInput,
 	SimpleGrid,
 	Stack,
 	Tabs,
 	Text,
+	Title,
+	UnstyledButton,
 } from '@mantine/core';
-import { notifications } from '@mantine/notifications';
-import { Download, Lock } from 'lucide-react';
-import { useState } from 'react';
-import { formatMoney, formatPercent } from '#/lib/format';
+import { useMediaQuery } from '@mantine/hooks';
 import {
-	type FieldDef,
+	ArrowRight,
+	Coins,
+	Home,
+	Landmark,
+	Lock,
+	PiggyBank,
+	Receipt,
+	SlidersHorizontal,
+	Wallet,
+} from 'lucide-react';
+import { AssumptionsPanel } from '#/components/AssumptionsPanel';
+import { CpfProjectionCard } from '#/components/CpfProjectionCard';
+import { LockedPanel } from '#/components/LockedPanel';
+import { PlanField } from '#/components/PlanField';
+import { WhatThisChangesCard } from '#/components/WhatThisChangesCard';
+import {
 	fieldsForTab,
-	fieldValue,
 	isTouched,
+	nextTab,
 	TABS,
+	type TabDef,
 	type TabKey,
 } from '#/plan/fields';
 import { usePlan } from '#/plan/usePlan';
@@ -29,15 +45,63 @@ import { usePlan } from '#/plan/usePlan';
  * visually distinguishable from user-entered values. Gated tabs stay visible —
  * their seeded values are shown read-only with a pitch naming exactly which
  * assumption is standing in for the user's real number.
+ *
+ * Seven tabs will not fit across a phone, so below ~48em the tab bar becomes a
+ * horizontally scrollable strip over accordion sections (UX.md "Mobile";
+ * design/stitch 09-mobile-tabs).
  */
+
+const TAB_ICONS: Record<TabKey, typeof Wallet> = {
+	income: Wallet,
+	expenses: Receipt,
+	cpf: Landmark,
+	srs: PiggyBank,
+	property: Home,
+	otherAssets: Coins,
+	assumptions: SlidersHorizontal,
+};
 
 interface PlanTabsProps {
 	activeTab: TabKey;
 	onTabChange: (tab: TabKey) => void;
+	/** Opens the paywall, remembering which tab to come back to. */
+	onSubscribe: (tab: TabKey) => void;
 }
 
-export function PlanTabs({ activeTab, onTabChange }: PlanTabsProps) {
-	const { touched, subscribed } = usePlan();
+export function PlanTabs({
+	activeTab,
+	onTabChange,
+	onSubscribe,
+}: PlanTabsProps) {
+	const isMobile = useMediaQuery('(max-width: 48em)');
+
+	return isMobile ? (
+		<MobileTabs
+			activeTab={activeTab}
+			onTabChange={onTabChange}
+			onSubscribe={onSubscribe}
+		/>
+	) : (
+		<DesktopTabs
+			activeTab={activeTab}
+			onTabChange={onTabChange}
+			onSubscribe={onSubscribe}
+		/>
+	);
+}
+
+/** Per-tab completion, the fraction shown beside each tab label. */
+function useCompletion(tab: TabKey) {
+	const { touched } = usePlan();
+	const fields = fieldsForTab(tab);
+	return {
+		done: fields.filter((def) => isTouched(touched, def)).length,
+		total: fields.length,
+	};
+}
+
+function DesktopTabs({ activeTab, onTabChange, onSubscribe }: PlanTabsProps) {
+	const { subscribed } = usePlan();
 
 	return (
 		<Tabs
@@ -45,299 +109,273 @@ export function PlanTabs({ activeTab, onTabChange }: PlanTabsProps) {
 			onChange={(value) => value && onTabChange(value as TabKey)}
 			keepMounted={false}
 		>
-			<Tabs.List style={{ flexWrap: 'nowrap', overflowX: 'auto' }}>
-				{TABS.map((tab) => {
-					const fields = fieldsForTab(tab.key);
-					const done = fields.filter((def) => isTouched(touched, def)).length;
-					const locked = !tab.free && !subscribed;
-					return (
-						<Tabs.Tab
-							key={tab.key}
-							value={tab.key}
-							leftSection={locked ? <Lock size={14} /> : undefined}
-							rightSection={
-								<Badge
-									size="xs"
-									variant={done === fields.length ? 'filled' : 'light'}
-									color={done === fields.length ? 'green' : 'gray'}
-								>
-									{done}/{fields.length}
-								</Badge>
-							}
-						>
-							{tab.label}
-						</Tabs.Tab>
-					);
-				})}
+			<Tabs.List style={{ flexWrap: 'nowrap' }} className="kf-scroll-x">
+				{TABS.map((tab) => (
+					<TabControl
+						key={tab.key}
+						tab={tab}
+						locked={!tab.free && !subscribed}
+					/>
+				))}
 			</Tabs.List>
 
-			{TABS.map((tab) => {
-				const locked = !tab.free && !subscribed;
-				return (
-					<Tabs.Panel key={tab.key} value={tab.key} pt="md">
-						<Stack gap="md">
-							<Text size="sm" c="dimmed">
-								{tab.description}
-							</Text>
-							{locked && <LockedPitch tab={tab.key} />}
-							<SimpleGrid cols={{ base: 1, sm: 2, md: 3 }}>
-								{fieldsForTab(tab.key).map((def) => (
-									<PlanFieldInput
-										key={`${def.section}.${def.field}`}
-										def={def}
-										disabled={locked}
-									/>
-								))}
-							</SimpleGrid>
-							{tab.key === 'assumptions' && <ExportRow />}
-						</Stack>
-					</Tabs.Panel>
-				);
-			})}
+			{TABS.map((tab) => (
+				<Tabs.Panel key={tab.key} value={tab.key} pt="xl">
+					<TabPanelBody
+						tab={tab}
+						locked={!tab.free && !subscribed}
+						onTabChange={onTabChange}
+						onSubscribe={onSubscribe}
+					/>
+				</Tabs.Panel>
+			))}
 		</Tabs>
 	);
 }
 
-function PlanFieldInput({
-	def,
-	disabled,
-}: {
-	def: FieldDef;
-	disabled: boolean;
-}) {
-	const { inputs, touched, patchField } = usePlan();
-	const value = fieldValue(inputs, def);
-	const seeded = !isTouched(touched, def);
-
-	const common = {
-		label: (
-			<Group gap={6} wrap="nowrap">
-				<span>{def.label}</span>
-				{seeded && (
-					<Badge size="xs" variant="light" color="gray">
-						default
-					</Badge>
-				)}
-			</Group>
-		),
-		description: def.help,
-		disabled,
-	};
-
-	if (def.kind === 'rate') {
-		// Stored as a fraction, edited as a percentage.
-		return (
-			<NumberInput
-				{...common}
-				value={Math.round(value * 10000) / 100}
-				onChange={(next) => {
-					if (typeof next === 'number') {
-						patchField(def.section, def.field, next / 100);
-					}
-				}}
-				suffix="%"
-				min={0}
-				max={100}
-				step={0.25}
-				decimalScale={2}
-			/>
-		);
-	}
-
-	if (def.kind === 'age') {
-		return (
-			<NumberInput
-				{...common}
-				value={value}
-				onChange={(next) => {
-					if (typeof next === 'number') {
-						patchField(def.section, def.field, Math.round(next));
-					}
-				}}
-				min={def.min}
-				max={def.max}
-				step={1}
-				allowDecimal={false}
-			/>
-		);
-	}
+function TabControl({ tab, locked }: { tab: TabDef; locked: boolean }) {
+	const { done, total } = useCompletion(tab.key);
+	const complete = done === total;
 
 	return (
-		<NumberInput
-			{...common}
-			value={value}
-			onChange={(next) => {
-				if (typeof next === 'number') {
-					patchField(def.section, def.field, next);
-				}
-			}}
-			prefix="$"
-			thousandSeparator=","
-			min={0}
-			step={100}
-			decimalScale={2}
-		/>
-	);
-}
-
-/**
- * The locked-tab pitch (UX.md): the seeded values already feed the model, so
- * say precisely which assumption is distorting the answer.
- */
-function LockedPitch({ tab }: { tab: TabKey }) {
-	const { inputs } = usePlan();
-
-	const pitch: Record<TabKey, string> = {
-		income: '',
-		expenses: '',
-		cpf: '',
-		srs: `We've assumed you have ${formatMoney(inputs.facts.currentSrsBalance)} in SRS and top up ${formatMoney(inputs.decisions.annualSrsTopUp)} a year.`,
-		property: `We've assumed a ${formatMoney(inputs.decisions.monthlyMortgageRetirementTo65)}/month mortgage until 75.`,
-		otherAssets: `Your plan uses the rough balance from onboarding — ${formatMoney(inputs.facts.currentLiquidAssets)} in liquid assets.`,
-		assumptions: `Your plan assumes ${formatPercent(inputs.assumptions.annualInflationRate)} inflation, ${formatPercent(inputs.assumptions.annualNominalYield)} returns and a ${formatPercent(inputs.decisions.safetyMargin)} safety margin.`,
-	};
-
-	return (
-		<Alert color="yellow" variant="light" icon={<Lock size={16} />}>
-			<Stack gap="xs">
-				<Text size="sm">{pitch[tab]} Unlock to use your real numbers.</Text>
-				<UnlockCta />
-			</Stack>
-		</Alert>
-	);
-}
-
-/**
- * Test-mode subscription (payments are out of scope): requires a free account
- * (UX.md flow 3), then unlocks instantly. The user stays on the tab they were
- * trying to open.
- */
-export function UnlockCta() {
-	const { isSignedIn, subscribe } = usePlan();
-	const [busy, setBusy] = useState(false);
-
-	if (!isSignedIn) {
-		return (
-			<Group gap="xs">
-				<SignUpButton mode="modal">
-					<Button size="xs" variant="filled">
-						Create a free account to unlock
-					</Button>
-				</SignUpButton>
-				<Text size="xs" c="dimmed">
-					A kopi a month once billing exists — free while we test.
-				</Text>
-			</Group>
-		);
-	}
-
-	return (
-		<Group gap="xs">
-			<Button
-				size="xs"
-				loading={busy}
-				onClick={async () => {
-					setBusy(true);
-					try {
-						await subscribe();
-						notifications.show({
-							message: 'Unlocked. Your real numbers now drive the plan.',
-							color: 'green',
-						});
-					} catch (error) {
-						console.error(error);
-						notifications.show({
-							message: 'Could not unlock. Please try again.',
-							color: 'red',
-						});
-					} finally {
-						setBusy(false);
-					}
-				}}
-			>
-				Unlock (test mode — no payment)
-			</Button>
-		</Group>
-	);
-}
-
-/** CSV export (paid tier). Inputs plus the headline solve, one row per line. */
-function ExportRow() {
-	const { inputs, touched, subscribed, results } = usePlan();
-
-	function exportCsv() {
-		const rows: string[][] = [
-			['Section', 'Field', 'Value', 'Your number or seeded default'],
-		];
-		for (const tab of TABS) {
-			for (const def of fieldsForTab(tab.key)) {
-				rows.push([
-					tab.label,
-					def.label,
-					String(fieldValue(inputs, def)),
-					isTouched(touched, def) ? 'yours' : 'default',
-				]);
+		<Tabs.Tab
+			value={tab.key}
+			className={locked ? 'kf-lock-hover' : undefined}
+			leftSection={
+				locked ? (
+					<Box className="kf-lock" style={{ lineHeight: 0 }}>
+						<Lock size={13} />
+					</Box>
+				) : undefined
 			}
-		}
-		if (results) {
-			rows.push([]);
-			rows.push([
-				'Results',
-				'Savings needed per month',
-				results.solve.monthlySavingsRequired.toFixed(2),
-				'',
-			]);
-			rows.push([
-				'Results',
-				'Net worth needed at retirement',
-				results.solve.targetNetWorth.toFixed(2),
-				'',
-			]);
-			rows.push([
-				'Results',
-				'Net worth needed at 65',
-				results.phases.from65To75.netWorthNeeded.toFixed(2),
-				'',
-			]);
-			rows.push([
-				'Results',
-				'Net worth needed at 75',
-				results.phases.from75.netWorthNeeded.toFixed(2),
-				'',
-			]);
-			rows.push([
-				'Results',
-				'Monthly SRS withdrawal 65-75',
-				results.srs.monthlyWithdrawal.toFixed(2),
-				'',
-			]);
-		}
-		const csv = rows
-			.map((row) =>
-				row.map((cell) => `"${cell.replaceAll('"', '""')}"`).join(','),
-			)
-			.join('\n');
-		const url = URL.createObjectURL(
-			new Blob([csv], { type: 'text/csv;charset=utf-8' }),
+			rightSection={
+				locked ? undefined : (
+					<Badge
+						size="xs"
+						variant={complete ? 'light' : 'transparent'}
+						color={complete ? 'emerald' : 'gray'}
+						className="kf-num"
+						px={complete ? undefined : 0}
+					>
+						{done}/{total}
+					</Badge>
+				)
+			}
+		>
+			{tab.label}
+		</Tabs.Tab>
+	);
+}
+
+/**
+ * A tab's contents. The Assumptions tab is its own surface (an audit list, not
+ * a form) and runs full width; every other tab is a two-column form with the
+ * live consequences of the edits pinned beside it.
+ */
+function TabPanelBody({
+	tab,
+	locked,
+	onTabChange,
+	onSubscribe,
+}: {
+	tab: TabDef;
+	locked: boolean;
+	onTabChange: (tab: TabKey) => void;
+	onSubscribe: (tab: TabKey) => void;
+}) {
+	const next = nextTab(tab.key);
+	const fields = fieldsForTab(tab.key);
+
+	const heading = (
+		<Stack gap={4} mb="lg">
+			<Title order={1}>{tab.label}</Title>
+			<Text size="sm" c="ink.7" maw={620}>
+				{tab.description}
+			</Text>
+		</Stack>
+	);
+
+	if (tab.key === 'assumptions') {
+		return (
+			<Box className="kf-panel-in">
+				{heading}
+				{locked ? (
+					<LockedPanel tab={tab.key} onSubscribe={() => onSubscribe(tab.key)} />
+				) : (
+					<AssumptionsPanel locked={locked} />
+				)}
+			</Box>
 		);
-		const link = document.createElement('a');
-		link.href = url;
-		link.download = 'retirement-plan.csv';
-		link.click();
-		URL.revokeObjectURL(url);
 	}
 
-	if (!subscribed) return null;
+	return (
+		<Box className="kf-panel-in">
+			<Grid gap="xl">
+				<Grid.Col span={{ base: 12, md: 8 }}>
+					{heading}
+					{locked ? (
+						<LockedPanel
+							tab={tab.key}
+							onSubscribe={() => onSubscribe(tab.key)}
+						/>
+					) : (
+						<SimpleGrid
+							cols={{ base: 1, sm: 2 }}
+							spacing="md"
+							className="kf-stagger"
+						>
+							{fields.map((def) => (
+								<PlanField key={`${def.section}.${def.field}`} def={def} />
+							))}
+						</SimpleGrid>
+					)}
+
+					{next && (
+						<Group justify="flex-end" mt="xl">
+							<Button
+								variant="subtle"
+								rightSection={<ArrowRight size={16} />}
+								onClick={() => onTabChange(next.key)}
+							>
+								Next: {next.label}
+							</Button>
+						</Group>
+					)}
+				</Grid.Col>
+
+				<Grid.Col span={{ base: 12, md: 4 }}>
+					{/* Keyed by tab so "what changed" measures from when you opened it. */}
+					{tab.key === 'cpf' ? (
+						<CpfProjectionCard />
+					) : (
+						<WhatThisChangesCard key={tab.key} />
+					)}
+				</Grid.Col>
+			</Grid>
+		</Box>
+	);
+}
+
+/**
+ * Phones: a horizontally scrollable strip of tab pills over accordion sections.
+ * The strip and the accordion are the same control — tapping a pill opens its
+ * section — so there is only ever one idea of "where am I".
+ */
+function MobileTabs({ activeTab, onTabChange, onSubscribe }: PlanTabsProps) {
+	const { subscribed } = usePlan();
 
 	return (
-		<Group>
-			<Button
-				variant="light"
-				leftSection={<Download size={16} />}
-				onClick={exportCsv}
+		<Stack gap="md">
+			<Group gap="xs" wrap="nowrap" className="kf-scroll-x" pb={4}>
+				{TABS.map((tab) => {
+					const locked = !tab.free && !subscribed;
+					const active = tab.key === activeTab;
+					return (
+						<UnstyledButton
+							key={tab.key}
+							onClick={() => onTabChange(tab.key)}
+							px="md"
+							py={6}
+							style={{
+								flexShrink: 0,
+								borderRadius: 9999,
+								background: active
+									? 'var(--mantine-color-ocean-6)'
+									: 'var(--mantine-color-ink-1)',
+								color: active ? '#ffffff' : 'var(--mantine-color-ink-8)',
+								transition: 'background var(--dur-instant) var(--ease-out)',
+							}}
+						>
+							<Group gap={5} wrap="nowrap">
+								<Text size="sm" fw={600}>
+									{tab.label}
+								</Text>
+								{locked && <Lock size={12} />}
+							</Group>
+						</UnstyledButton>
+					);
+				})}
+			</Group>
+
+			<Accordion
+				value={activeTab}
+				onChange={(value) => value && onTabChange(value as TabKey)}
+				variant="separated"
+				radius="md"
 			>
-				Export plan as CSV
-			</Button>
-		</Group>
+				{TABS.map((tab) => (
+					<MobileSection
+						key={tab.key}
+						tab={tab}
+						locked={!tab.free && !subscribed}
+						onSubscribe={onSubscribe}
+					/>
+				))}
+			</Accordion>
+		</Stack>
+	);
+}
+
+function MobileSection({
+	tab,
+	locked,
+	onSubscribe,
+}: {
+	tab: TabDef;
+	locked: boolean;
+	onSubscribe: (tab: TabKey) => void;
+}) {
+	const { done, total } = useCompletion(tab.key);
+	const Icon = TAB_ICONS[tab.key];
+
+	return (
+		<Accordion.Item value={tab.key}>
+			<Accordion.Control icon={<Icon size={18} />}>
+				<Group gap={8} wrap="nowrap">
+					<Text size="sm" fw={600}>
+						{tab.label}
+					</Text>
+					{locked ? (
+						<Group gap={4} wrap="nowrap">
+							<Text size="xs" c="ink.6">
+								— locked
+							</Text>
+							<Lock size={12} color="var(--mantine-color-ink-6)" />
+						</Group>
+					) : (
+						<Text size="xs" c="ink.6" className="kf-num">
+							— {done}/{total}
+						</Text>
+					)}
+				</Group>
+			</Accordion.Control>
+			<Accordion.Panel>
+				<Stack gap="md">
+					<Text size="xs" c="ink.7">
+						{tab.description}
+					</Text>
+					{locked ? (
+						<LockedPanel
+							tab={tab.key}
+							onSubscribe={() => onSubscribe(tab.key)}
+							compact
+						/>
+					) : tab.key === 'assumptions' ? (
+						<AssumptionsPanel locked={locked} />
+					) : (
+						<Stack gap="md" className="kf-stagger">
+							{fieldsForTab(tab.key).map((def) => (
+								<PlanField key={`${def.section}.${def.field}`} def={def} />
+							))}
+						</Stack>
+					)}
+					{tab.key === 'cpf' && !locked && (
+						<Card p={0} withBorder={false}>
+							<CpfProjectionCard />
+						</Card>
+					)}
+				</Stack>
+			</Accordion.Panel>
+		</Accordion.Item>
 	);
 }

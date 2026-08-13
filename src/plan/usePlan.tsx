@@ -56,6 +56,13 @@ interface PlanState {
 	storage: 'local' | 'server';
 }
 
+/**
+ * Drives the header's save pill. Persistence is a side effect of editing, never
+ * a blocking state — DESIGN.md signature motion 10 is a gentle breathe, never a
+ * spinner.
+ */
+export type SaveState = 'idle' | 'saving' | 'saved' | 'error';
+
 export interface PlanContextValue {
 	phase: 'loading' | 'onboarding' | 'ready';
 	isSignedIn: boolean;
@@ -63,12 +70,15 @@ export interface PlanContextValue {
 	inputs: PlanInputs;
 	touched: TouchedFields;
 	subscribed: boolean;
+	saveState: SaveState;
 	/** `null` while inputs are structurally invalid — see `issues`. */
 	results: EngineResults | null;
 	scenarios: ScenarioLine[] | null;
 	issues: string[];
 	patchField: (section: keyof PlanInputs, field: string, value: number) => void;
 	confirmField: (section: keyof PlanInputs, field: string) => void;
+	/** Put a field back on the seeded default (the Assumptions tab's reset chip). */
+	resetField: (section: keyof PlanInputs, field: string) => void;
 	completeOnboarding: (answers: OnboardingAnswers) => void;
 	subscribe: () => Promise<void>;
 }
@@ -81,6 +91,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
 	const { isLoaded, isSignedIn } = useUser();
 	const [state, setState] = useState<PlanState | null>(null);
 	const [booted, setBooted] = useState(false);
+	const [saveState, setSaveState] = useState<SaveState>('idle');
 
 	// Event handlers read the latest state through a ref so a burst of edits
 	// between renders never works from a stale snapshot.
@@ -155,13 +166,16 @@ export function PlanProvider({ children }: { children: ReactNode }) {
 		const patch = pendingPatchRef.current;
 		if (Object.keys(patch).length === 0) return;
 		pendingPatchRef.current = {};
-		patchPlanHandler({ data: patch }).catch((error) => {
-			console.error(error);
-			notifications.show({
-				message: 'Saving failed — your latest edits may not be stored.',
-				color: 'red',
+		patchPlanHandler({ data: patch })
+			.then(() => setSaveState('saved'))
+			.catch((error) => {
+				console.error(error);
+				setSaveState('error');
+				notifications.show({
+					message: 'Saving failed — your latest edits may not be stored.',
+					color: 'red',
+				});
 			});
-		});
 	}, []);
 
 	const persist = useCallback(
@@ -173,8 +187,11 @@ export function PlanProvider({ children }: { children: ReactNode }) {
 		) => {
 			if (next.storage === 'local') {
 				writeLocalPlan({ inputs: next.inputs, touched: next.touched });
+				// localStorage is synchronous — by the time this returns it is stored.
+				setSaveState('saved');
 				return;
 			}
+			setSaveState('saving');
 			const pending = pendingPatchRef.current as Record<
 				string,
 				Record<string, number>
@@ -226,11 +243,34 @@ export function PlanProvider({ children }: { children: ReactNode }) {
 			setState(next);
 			if (next.storage === 'local') {
 				writeLocalPlan({ inputs: next.inputs, touched: next.touched });
+				setSaveState('saved');
 			} else {
-				confirmFieldHandler({ data: { section, field } }).catch(console.error);
+				setSaveState('saving');
+				confirmFieldHandler({ data: { section, field } })
+					.then(() => setSaveState('saved'))
+					.catch((error) => {
+						console.error(error);
+						setSaveState('error');
+					});
 			}
 		},
 		[],
+	);
+
+	/**
+	 * The Assumptions tab's reset chip. This puts the *value* back on the seeded
+	 * default but leaves the field marked as touched: choosing to keep the
+	 * default is still the user's own decision about their plan, and unstamping
+	 * it would quietly walk the completeness meter backwards (invariant 6).
+	 */
+	const resetField = useCallback(
+		(section: keyof PlanInputs, field: string) => {
+			const defaults = DEFAULT_PLAN_INPUTS[section] as Record<string, number>;
+			const value = defaults?.[field];
+			if (value === undefined) return;
+			patchField(section, field, value);
+		},
+		[patchField],
 	);
 
 	const completeOnboarding = useCallback((answers: OnboardingAnswers) => {
@@ -265,6 +305,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
 		};
 		writeLocalPlan({ inputs, touched });
 		setState(next);
+		setSaveState('saved');
 	}, []);
 
 	const subscribe = useCallback(async () => {
@@ -301,11 +342,13 @@ export function PlanProvider({ children }: { children: ReactNode }) {
 		inputs,
 		touched: state?.touched ?? {},
 		subscribed: state?.subscribed ?? false,
+		saveState,
 		results: derived.results,
 		scenarios: derived.scenarios,
 		issues: derived.issues,
 		patchField,
 		confirmField,
+		resetField,
 		completeOnboarding,
 		subscribe,
 	};

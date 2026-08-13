@@ -1,0 +1,255 @@
+/*
+ * Kinetic Finance motion + surface tokens (design/stitch/DESIGN.md).
+ *
+ * Motion is a first-class part of this product, not decoration: the core
+ * interaction is watching the answer move when you change an input, so
+ * animation is how causality gets communicated. Everything here is tokenised so
+ * the JS tweens (src/lib/motion.ts) and the CSS transitions agree.
+ */
+
+:root {
+	--dur-instant: 120ms;
+	--dur-fast: 180ms;
+	--dur-base: 260ms;
+	--dur-slow: 420ms;
+	--dur-draw: 700ms;
+	--stagger-step: 40ms;
+
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+	/* Two planes only: the warm pearl canvas and the white surface card. */
+	--kf-canvas: #fbf9f8;
+	--kf-surface: #ffffff;
+	--kf-hairline: #e6e6e6;
+}
+
+body {
+	background: var(--kf-canvas);
+	color: #1b1c1c;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* DESIGN.md § Typography: every money, percentage and age figure. */
+.kf-num {
+	font-variant-numeric: tabular-nums;
+	font-feature-settings: "tnum";
+}
+
+/* Signature motion 1 — the value tween's colour pulse. The digits themselves
+   are interpolated in JS; this is the attention lift that settles back. */
+.kf-num[data-tweening="true"] {
+	color: var(--mantine-color-ocean-6);
+	transition: color var(--dur-slow) var(--ease-out);
+}
+.kf-num[data-tweening="false"] {
+	transition: color var(--dur-slow) var(--ease-out);
+}
+
+/* Signature motion 4 — the sticky strip morphs in rather than popping. */
+.kf-strip {
+	transform: translateY(-100%);
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		transform var(--dur-base) var(--ease-in-out),
+		opacity var(--dur-base) var(--ease-in-out);
+}
+.kf-strip[data-visible="true"] {
+	transform: translateY(0);
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* Signature motion 5 — the incoming tab panel, with its fields staggered. */
+@keyframes kf-panel-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+.kf-panel-in {
+	animation: kf-panel-in var(--dur-base) var(--ease-out) both;
+}
+.kf-stagger > * {
+	animation: kf-panel-in var(--dur-base) var(--ease-out) both;
+}
+.kf-stagger > *:nth-child(1) {
+	animation-delay: 0ms;
+}
+.kf-stagger > *:nth-child(2) {
+	animation-delay: 25ms;
+}
+.kf-stagger > *:nth-child(3) {
+	animation-delay: 50ms;
+}
+.kf-stagger > *:nth-child(4) {
+	animation-delay: 75ms;
+}
+.kf-stagger > *:nth-child(5) {
+	animation-delay: 100ms;
+}
+.kf-stagger > *:nth-child(6) {
+	animation-delay: 125ms;
+}
+.kf-stagger > *:nth-child(7) {
+	animation-delay: 150ms;
+}
+.kf-stagger > *:nth-child(8) {
+	animation-delay: 175ms;
+}
+
+/* Signature motion 3 — first paint draws each line left to right. A clip
+   reveal rather than stroke-dashoffset, because the band lines carry dash
+   patterns of their own (identity is never colour-alone). */
+@keyframes kf-wipe {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+.kf-wipe {
+	transform-origin: left center;
+	animation: kf-wipe var(--dur-draw) var(--ease-out) both;
+}
+
+/* Chart line paths interpolate their geometry where the browser supports it;
+   elsewhere the new shape simply appears. */
+.kf-line {
+	transition: d var(--dur-slow) var(--ease-out);
+}
+
+/* Signature motion 6 — the completeness ring fills. */
+.kf-ring-value {
+	transition: stroke-dashoffset var(--dur-slow) var(--ease-out);
+}
+
+/* Signature motion 7 — hovering a locked tab lifts and tilts the padlock. */
+.kf-lock {
+	transition: transform var(--dur-fast) var(--ease-spring);
+}
+.kf-lock-hover:hover .kf-lock {
+	transform: translateY(-2px) rotate(-6deg);
+}
+
+/* Unlocking reveals rather than loads: the frost lifts off the real figures. */
+.kf-frosted {
+	filter: blur(8px);
+	opacity: 0.55;
+	user-select: none;
+	transition:
+		filter 500ms var(--ease-out),
+		opacity 500ms var(--ease-out);
+}
+
+/* Signature motion 9 — the staleness prompt slides down from its field. */
+@keyframes kf-slide-down {
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+.kf-slide-down {
+	animation: kf-slide-down var(--dur-base) var(--ease-out) both;
+}
+
+/* Signature motion 10 — saving is a gentle breathe, never a spinner. */
+@keyframes kf-breathe {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.45;
+	}
+}
+.kf-breathe {
+	animation: kf-breathe 1.2s var(--ease-in-out) infinite;
+}
+
+/* Signature motion 8 — onboarding questions arrive one at a time. */
+@keyframes kf-rise {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+.kf-rise {
+	animation: kf-rise var(--dur-base) var(--ease-out) both;
+}
+
+/* The horizontally scrollable tab strip on phones — seven tabs will not fit. */
+.kf-scroll-x {
+	overflow-x: auto;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+.kf-scroll-x::-webkit-scrollbar {
+	display: none;
+}
+
+@keyframes kf-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+/*
+ * DESIGN.md: prefers-reduced-motion collapses all of it to a plain 100ms
+ * opacity crossfade; values snap to final. The JS tweens honour the same query
+ * (src/lib/motion.ts) so numbers snap rather than count.
+ *
+ * Every duration in this file reads from the tokens above, so redefining them
+ * collapses the whole system at once — no blanket `* { … !important }` needed.
+ * What is left below is the handful of rules that animate *position* rather
+ * than duration, and those are swapped for the plain fade.
+ */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--dur-instant: 1ms;
+		--dur-fast: 1ms;
+		--dur-base: 100ms;
+		--dur-slow: 100ms;
+		--dur-draw: 100ms;
+		--stagger-step: 0ms;
+	}
+	.kf-wipe,
+	.kf-rise,
+	.kf-slide-down,
+	.kf-panel-in {
+		animation-name: kf-fade;
+		animation-delay: 0ms;
+	}
+	.kf-stagger > * {
+		animation-name: kf-fade;
+		animation-delay: 0ms;
+	}
+	.kf-strip {
+		transform: none;
+	}
+	.kf-lock-hover:hover .kf-lock {
+		transform: none;
+	}
+	.kf-breathe {
+		animation: none;
+		opacity: 0.7;
+	}
+}

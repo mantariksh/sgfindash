@@ -1,4 +1,8 @@
-import type { PlanInputs, TouchedFields } from '#/db/schema';
+import {
+	DEFAULT_PLAN_INPUTS,
+	type PlanInputs,
+	type TouchedFields,
+} from '#/db/schema';
 
 /**
  * Single source of truth for how METHODOLOGY.md's input set maps onto UX.md's
@@ -76,7 +80,7 @@ export const TABS: TabDef[] = [
 		label: 'Assumptions',
 		free: false,
 		description:
-			'The model is not a black box: these are every market assumption and buffer behind the numbers. Unlock to override them.',
+			'The model is not a black box: these are every market assumption and buffer behind your numbers, and how much each one is actually moving the answer.',
 	},
 ];
 
@@ -265,6 +269,7 @@ export const FIELDS: FieldDef[] = [
 		field: 'annualInflationRate',
 		tab: 'assumptions',
 		label: 'Annual inflation',
+		help: 'The rate at which your living costs increase over time.',
 		kind: 'rate',
 	},
 	{
@@ -272,6 +277,7 @@ export const FIELDS: FieldDef[] = [
 		field: 'annualNominalYield',
 		tab: 'assumptions',
 		label: 'Annual investment yield (nominal)',
+		help: 'Expected average return across your blended portfolio.',
 		kind: 'rate',
 	},
 	{
@@ -279,6 +285,7 @@ export const FIELDS: FieldDef[] = [
 		field: 'annualBhsRise',
 		tab: 'assumptions',
 		label: 'Annual rise in the BHS',
+		help: 'How much the Basic Healthcare Sum goes up each year, in dollars.',
 		kind: 'money',
 	},
 	{
@@ -311,6 +318,19 @@ export function tabDef(tab: TabKey): TabDef {
 
 export function fieldValue(inputs: PlanInputs, def: FieldDef): number {
 	return (inputs[def.section] as Record<string, number>)[def.field];
+}
+
+/** The seeded default, for "Default: 2.0%" captions and the reset chip. */
+export function defaultValue(def: FieldDef): number {
+	return (DEFAULT_PLAN_INPUTS[def.section] as Record<string, number>)[
+		def.field
+	];
+}
+
+/** The tab a user lands on next, for the "Next: Expenses →" step-through. */
+export function nextTab(tab: TabKey): TabDef | null {
+	const index = TABS.findIndex((t) => t.key === tab);
+	return index >= 0 && index < TABS.length - 1 ? TABS[index + 1] : null;
 }
 
 export function isTouched(touched: TouchedFields, def: FieldDef): boolean {

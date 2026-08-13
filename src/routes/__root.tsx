@@ -16,6 +16,8 @@ import TanStackQueryDevtools from '../integrations/tanstack-query/devtools';
 
 import '@mantine/core/styles.css';
 import '@mantine/notifications/styles.css';
+// Kinetic Finance motion + surface tokens; must load after Mantine's reset.
+import '#/styles/app.css';
 
 interface MyRouterContext {
 	queryClient: QueryClient;
@@ -44,6 +46,19 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 			},
 			{
 				title: 'SG Retirement Planner',
+			},
+		],
+		links: [
+			// DESIGN.md sets Inter across the whole type scale.
+			{ rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+			{
+				rel: 'preconnect',
+				href: 'https://fonts.gstatic.com',
+				crossOrigin: 'anonymous',
+			},
+			{
+				rel: 'stylesheet',
+				href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
 			},
 		],
 	}),
