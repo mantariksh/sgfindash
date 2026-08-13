@@ -1,0 +1,47 @@
+[
+  {
+    "file": "01-onboarding",
+    "title": "Onboarding \u2014 three questions",
+    "device": "desktop"
+  },
+  {
+    "file": "02-dashboard",
+    "title": "Dashboard \u2014 completeness, headline figures, scenario graph",
+    "device": "desktop"
+  },
+  {
+    "file": "03-tab-income",
+    "title": "Income tab + sticky strip + staleness prompt",
+    "device": "desktop"
+  },
+  {
+    "file": "04-tab-cpf",
+    "title": "CPF tab \u2014 SA/MA, BHS, CPF LIFE cross-check",
+    "device": "desktop"
+  },
+  {
+    "file": "05-tab-property-locked",
+    "title": "Property tab (locked) \u2014 the paywall pitch",
+    "device": "desktop"
+  },
+  {
+    "file": "06-tab-assumptions",
+    "title": "Assumptions tab (unlocked) \u2014 the audit surface",
+    "device": "desktop"
+  },
+  {
+    "file": "07-subscribe-modal",
+    "title": "Subscribe modal \u2014 returns you to the tab you wanted",
+    "device": "desktop"
+  },
+  {
+    "file": "08-mobile-dashboard",
+    "title": "Mobile dashboard",
+    "device": "mobile"
+  },
+  {
+    "file": "09-mobile-tabs",
+    "title": "Mobile input tabs \u2014 scroll strip + accordion + locked row",
+    "device": "mobile"
+  }
+]

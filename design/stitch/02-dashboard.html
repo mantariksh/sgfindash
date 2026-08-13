@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SG Retirement Planner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#5adda4",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-fixed": "#380d00",
+                        "surface-bright": "#fbf9f8",
+                        "on-background": "#1b1c1c",
+                        "error": "#ba1a1a",
+                        "background": "#fbf9f8",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-primary-container": "#fefcff",
+                        "primary": "#005bb0",
+                        "tertiary-container": "#c74e1b",
+                        "inverse-surface": "#303030",
+                        "surface": "#fbf9f8",
+                        "surface-container": "#f0eded",
+                        "secondary-fixed": "#79fabf",
+                        "on-surface-variant": "#414752",
+                        "tertiary-fixed": "#ffdbcf",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#006c49",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "on-surface": "#1b1c1c",
+                        "on-primary-fixed-variant": "#00468a",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#a8c8ff",
+                        "on-primary-fixed": "#001b3c",
+                        "outline-variant": "#c1c6d4",
+                        "on-secondary-container": "#00714c",
+                        "surface-tint": "#005eb4",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#76f7bc",
+                        "surface-container-high": "#eae8e7",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#d5e3ff",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#a53600",
+                        "primary-container": "#2474d2",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary-fixed": "#002113",
+                        "inverse-primary": "#a8c8ff",
+                        "surface-variant": "#e4e2e1",
+                        "on-tertiary-container": "#fffbff",
+                        "outline": "#727784",
+                        "on-tertiary-fixed-variant": "#812900",
+                        "on-secondary-fixed-variant": "#005236",
+                        "inverse-on-surface": "#f3f0f0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1140px",
+                        "xl": "2rem",
+                        "gutter": "1rem",
+                        "xs": "0.25rem",
+                        "sm": "0.5rem",
+                        "xxl": "3rem",
+                        "md": "1rem",
+                        "lg": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "heading-md": ["Inter"],
+                        "subheading-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "chart-micro": ["Inter"],
+                        "label-xs": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-base": ["Inter"],
+                        "caption-xs": ["Inter"]
+                    },
+                    "fontSize": {
+                        "heading-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "subheading-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "chart-micro": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "label-xs": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-base": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "caption-xs": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Kinetic Finance Specific Styles */
+        body {
+            background-color: theme('colors.surface-bright');
+            color: theme('colors.on-surface');
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hairline-border {
+            border: 1px solid #e6e6e6; /* Specific hardcoded value from guidance */
+        }
+
+        .hover-card {
+            transition: border-color 120ms ease, background-color 120ms ease;
+        }
+        .hover-card:hover {
+            border-color: theme('colors.outline-variant');
+            background-color: theme('colors.surface-container-lowest');
+        }
+        
+        /* Animations */
+        @media (prefers-reduced-motion: no-preference) {
+            .progress-ring__circle {
+                transition: stroke-dashoffset 420ms ease-out;
+            }
+            .chart-line {
+                stroke-dasharray: 1000;
+                stroke-dashoffset: 1000;
+                animation: drawLine 700ms ease-out forwards;
+            }
+            .stagger-item {
+                opacity: 0;
+                transform: translateY(10px);
+                animation: fadeInUp 420ms ease-out forwards;
+            }
+            .stagger-item:nth-child(1) { animation-delay: 25ms; }
+            .stagger-item:nth-child(2) { animation-delay: 50ms; }
+            .stagger-item:nth-child(3) { animation-delay: 75ms; }
+            .stagger-item:nth-child(4) { animation-delay: 100ms; }
+            .stagger-item:nth-child(5) { animation-delay: 125ms; }
+            
+            .chart-line:nth-child(1) { animation-delay: 0ms; }
+            .chart-line:nth-child(2) { animation-delay: 90ms; }
+            .chart-line:nth-child(3) { animation-delay: 180ms; }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            .stagger-item, .chart-line {
+                animation: fade 100ms ease-out forwards;
+            }
+        }
+
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fade {
+            to { opacity: 1; }
+        }
+        
+        /* Range slider styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: theme('colors.primary');
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: theme('colors.outline-variant');
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+<!-- TopAppBar (from JSON) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center h-16 px-gutter bg-background/80 backdrop-blur-md border-b border-outline-variant dark:border-outline flat no shadows transition-all duration-300 ease-[cubic-bezier(0,0,0.2,1)]" role="banner">
+<div class="flex items-center gap-4">
+<!-- Simulated Avatar space per JSON leading_type: avatar, though prompt asks for wordmark left -->
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed-dim font-extrabold tracking-tight">SG Retirement Planner</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden sm:flex items-center gap-xs bg-surface-container-low px-3 py-1.5 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">cloud_done</span>
+<span class="font-caption-xs text-caption-xs text-on-surface-variant">Saved to this device</span>
+</div>
+<button class="font-subheading-sm text-subheading-sm text-primary hover:text-surface-tint transition-colors px-3 py-1.5">
+                Log in
+            </button>
+<!-- Trailing Icon from JSON -->
+<button aria-label="notifications" class="p-2 text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors duration-150 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</div>
+</header>
+<!-- Info Banner -->
+<div class="w-full bg-primary-fixed mt-16 border-b border-outline-variant relative">
+<div class="max-w-[1140px] mx-auto px-gutter py-sm flex justify-between items-center">
+<p class="font-body-base text-body-base text-on-primary-fixed-variant">
+                Estimated from a typical 32-year-old in Singapore. Edit anything below to personalise.
+            </p>
+<button aria-label="Dismiss" class="text-on-primary-fixed-variant hover:bg-white/20 p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-[1140px] px-gutter py-xl flex flex-col gap-xl">
+<!-- 1. PLAN COMPLETENESS -->
+<section class="bg-surface-container-lowest hairline-border rounded-lg p-md md:p-xl hover-card flex flex-col md:flex-row gap-xl">
+<!-- Left: Progress Ring -->
+<div class="flex-1 flex flex-col items-center justify-center text-center">
+<div class="relative w-40 h-40 mb-md">
+<!-- Background Ring -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="#f0eded" stroke-width="10"></circle>
+<!-- Progress Ring (43%) -> Circumference = 2 * pi * 45 = 282.74 -->
+<!-- 282.74 * (1 - 0.43) = 161.16 offset -->
+<circle class="progress-ring__circle text-primary" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-dasharray="282.74" stroke-dashoffset="161.16" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-headline-lg text-headline-lg tabular-nums text-on-surface" data-count="43">43%</span>
+</div>
+</div>
+<h2 class="font-heading-md text-heading-md text-on-surface mb-xs">Plan completeness</h2>
+<p class="font-caption-xs text-caption-xs text-on-surface-variant max-w-[280px]">
+                    How much of this plan is your real data rather than a seeded default. Not a probability that your plan succeeds.
+                </p>
+</div>
+<!-- Right: Checklist -->
+<div class="flex-1 border-t md:border-t-0 md:border-l border-outline-variant pt-lg md:pt-0 md:pl-xl flex flex-col justify-center">
+<h3 class="font-subheading-sm text-subheading-sm text-on-surface mb-md">What's missing</h3>
+<ul class="flex flex-col gap-sm">
+<li class="stagger-item flex items-center gap-sm p-sm rounded hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="w-6 h-6 rounded-full border hairline-border flex items-center justify-center bg-surface-bright shrink-0">
+<!-- Empty circle -->
+</div>
+<span class="font-body-base text-body-base text-on-surface flex-1">Confirm CPF Special Account balance</span>
+<span class="font-caption-xs text-caption-xs text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">CPF</span>
+</li>
+<li class="stagger-item flex items-center gap-sm p-sm rounded hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="w-6 h-6 rounded-full border hairline-border flex items-center justify-center bg-surface-bright shrink-0"></div>
+<span class="font-body-base text-body-base text-on-surface flex-1">Add your monthly insurance premiums</span>
+<span class="font-caption-xs text-caption-xs text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">Expenses</span>
+</li>
+<li class="stagger-item flex items-center gap-sm p-sm rounded hover:bg-surface-container-low cursor-not-allowed opacity-60">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0">lock</span>
+<span class="font-body-base text-body-base text-on-surface flex-1">Your SRS balance</span>
+<span class="font-caption-xs text-caption-xs text-primary flex items-center gap-1">Unlock to add</span>
+</li>
+<li class="stagger-item flex items-center gap-sm p-sm rounded hover:bg-surface-container-low cursor-not-allowed opacity-60">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0">lock</span>
+<span class="font-body-base text-body-base text-on-surface flex-1">Your real mortgage figures</span>
+<span class="font-caption-xs text-caption-xs text-primary flex items-center gap-1">Unlock to add</span>
+</li>
+<li class="stagger-item flex items-center gap-sm p-sm rounded opacity-50">
+<div class="w-6 h-6 rounded-full bg-[#e6fcf5] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px] text-[#0ca678]">check</span>
+</div>
+<span class="font-body-base text-body-base text-on-surface flex-1 line-through">Current age and target retirement age</span>
+</li>
+</ul>
+</div>
+</section>
+<!-- 2. HEADLINE FIGURES -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest hairline-border rounded-lg p-md hover-card flex flex-col items-center justify-center text-center">
+<span class="font-caption-xs text-caption-xs text-on-surface-variant mb-xs">Current net worth</span>
+<div class="font-headline-lg text-headline-lg tabular-nums text-on-surface flex items-center gap-xs">
+                    S$214,800
+                </div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest hairline-border rounded-lg p-md hover-card flex flex-col items-center justify-center text-center">
+<span class="font-caption-xs text-caption-xs text-on-surface-variant mb-xs">Per-month savings goal</span>
+<div class="font-headline-lg text-headline-lg tabular-nums text-on-surface flex items-center gap-xs">
+                    S$2,340
+                    <span class="material-symbols-outlined text-[20px] text-secondary">arrow_drop_up</span>
+</div>
+<span class="font-chart-micro text-chart-micro text-outline mt-sm">You currently save S$1,800</span>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest hairline-border rounded-lg p-md hover-card flex flex-col items-center justify-center text-center">
+<span class="font-caption-xs text-caption-xs text-on-surface-variant mb-xs">Years to retirement</span>
+<div class="font-headline-lg text-headline-lg tabular-nums text-on-surface">
+                    30
+                </div>
+<span class="font-chart-micro text-chart-micro text-outline mt-sm">Retiring at 62</span>
+</div>
+</section>
+<!-- 3. SAVINGS SCENARIO GRAPH -->
+<section class="bg-surface-container-lowest hairline-border rounded-lg p-md md:p-xl hover-card">
+<div class="mb-lg">
+<h2 class="font-heading-md text-heading-md text-on-surface">If you saved more, or less</h2>
+<p class="font-body-base text-body-base text-on-surface-variant">Each line is a savings rate. The label is the age you could retire on it.</p>
+</div>
+<!-- Chart Area -->
+<div class="relative w-full h-64 md:h-80 border-l border-b border-outline-variant mb-lg">
+<!-- Y-Axis Labels (Conceptual) -->
+<div class="absolute -left-12 bottom-0 top-0 flex flex-col justify-between text-right font-chart-micro text-chart-micro text-outline py-2">
+<span>$2M</span>
+<span>$1M</span>
+<span>0</span>
+</div>
+<!-- X-Axis Labels -->
+<div class="absolute -bottom-6 left-0 right-0 flex justify-between font-chart-micro text-chart-micro text-outline px-2">
+<span>Age 32</span>
+<span>Age 50</span>
+<span>Age 70</span>
+</div>
+<!-- SVG Lines -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 300">
+<!-- Grid Lines -->
+<line stroke="#f0eded" stroke-width="1" x1="0" x2="1000" y1="150" y2="150"></line>
+<!-- Area under Solid Blue -->
+<path d="M0,280 Q400,250 800,50 L800,300 L0,300 Z" fill="#2a78d6" fill-opacity="0.12"></path>
+<!-- Coral (Dotted) - Less -->
+<path class="chart-line" d="M0,280 Q400,260 900,120" fill="none" stroke="#c74e1b" stroke-dasharray="4,4" stroke-linecap="round" stroke-width="2"></path>
+<!-- Green (Dashed) - More -->
+<path class="chart-line" d="M0,280 Q350,220 750,20" fill="none" stroke="#0ca678" stroke-dasharray="8,4" stroke-linecap="round" stroke-width="2"></path>
+<!-- Blue (Solid) - Current -->
+<path class="chart-line" d="M0,280 Q400,250 800,50" fill="none" stroke="#2a78d6" stroke-linecap="round" stroke-width="2"></path>
+<!-- Hover Guide Line @ Age 55 (approx x=600) -->
+<line stroke="#c1c6d4" stroke-dasharray="4,4" stroke-width="1" x1="600" x2="600" y1="0" y2="300"></line>
+<circle cx="600" cy="120" fill="#2a78d6" r="4"></circle>
+</svg>
+<!-- Tooltip @ Age 55 -->
+<div class="absolute top-8 left-[62%] bg-surface-container-lowest hairline-border rounded shadow-sm p-sm z-10">
+<div class="font-label-xs text-label-xs text-on-surface mb-1">Age 55 Projection</div>
+<div class="font-body-base text-body-base tabular-nums text-primary font-medium">S$1.24M</div>
+</div>
+<!-- Right Labels (Absolute positioning relative to chart lines ends) -->
+<div class="absolute top-[10px] right-4 bg-surface-bright/80 backdrop-blur px-2 py-1 rounded font-chart-micro text-chart-micro text-[#0ca678]">
+                    If you saved 20% more — retire at 62
+                </div>
+<div class="absolute top-[40px] right-12 bg-surface-bright/80 backdrop-blur px-2 py-1 rounded font-chart-micro text-chart-micro text-[#2a78d6]">
+                    Saving S$1,800/mo — retire at 64
+                </div>
+<div class="absolute top-[110px] right-0 bg-surface-bright/80 backdrop-blur px-2 py-1 rounded font-chart-micro text-chart-micro text-[#c74e1b]">
+                    If you saved 20% less — retire at 67
+                </div>
+</div>
+<!-- Range Slider -->
+<div class="max-w-md mx-auto mt-xxl flex flex-col gap-sm">
+<label class="font-label-xs text-label-xs text-on-surface-variant text-center">Compare against saving ± 20%</label>
+<div class="relative pt-2">
+<input aria-label="Savings variation slider" max="40" min="0" step="10" type="range" value="20"/>
+<div class="flex justify-between font-chart-micro text-chart-micro text-outline mt-1 px-1">
+<span>-20%</span>
+<span>-10%</span>
+<span>Current</span>
+<span>+10%</span>
+<span>+20%</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+        // Simple count-up animation for numbers if needed, structurally handled via CSS for ring/lines
+        document.addEventListener('DOMContentLoaded', () => {
+            const countElements = document.querySelectorAll('[data-count]');
+            countElements.forEach(el => {
+                const target = parseInt(el.getAttribute('data-count'));
+                const duration = 420;
+                const steps = 20;
+                const stepTime = duration / steps;
+                let current = 0;
+                const increment = target / steps;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        el.textContent = target + '%';
+                        clearInterval(timer);
+                    } else {
+                        el.textContent = Math.floor(current) + '%';
+                    }
+                }, stepTime);
+            });
+        });
+    </script>
+</body></html>

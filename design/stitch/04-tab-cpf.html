@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SG Retirement Planner - CPF Inputs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-container-high": "#eae8e7",
+                "error": "#ba1a1a",
+                "primary-fixed-dim": "#a8c8ff",
+                "outline-variant": "#c1c6d4",
+                "surface-container-highest": "#e4e2e1",
+                "on-secondary-fixed-variant": "#005236",
+                "on-tertiary": "#ffffff",
+                "primary": "#005bb0",
+                "inverse-surface": "#303030",
+                "tertiary": "#a53600",
+                "surface": "#fbf9f8",
+                "error-container": "#ffdad6",
+                "on-background": "#1b1c1c",
+                "tertiary-fixed-dim": "#ffb59b",
+                "tertiary-container": "#c74e1b",
+                "inverse-on-surface": "#f3f0f0",
+                "outline": "#727784",
+                "inverse-primary": "#a8c8ff",
+                "secondary": "#006c49",
+                "on-primary-container": "#fefcff",
+                "surface-bright": "#fbf9f8",
+                "surface-container-lowest": "#ffffff",
+                "secondary-fixed": "#79fabf",
+                "secondary-container": "#76f7bc",
+                "on-primary-fixed-variant": "#00468a",
+                "primary-container": "#2474d2",
+                "on-surface-variant": "#414752",
+                "surface-dim": "#dcd9d9",
+                "surface-container-low": "#f6f3f2",
+                "on-secondary-fixed": "#002113",
+                "surface-variant": "#e4e2e1",
+                "primary-fixed": "#d5e3ff",
+                "on-secondary-container": "#00714c",
+                "on-secondary": "#ffffff",
+                "on-tertiary-fixed": "#380d00",
+                "secondary-fixed-dim": "#5adda4",
+                "background": "#fbf9f8",
+                "on-tertiary-fixed-variant": "#812900",
+                "surface-tint": "#005eb4",
+                "on-surface": "#1b1c1c",
+                "on-primary-fixed": "#001b3c",
+                "on-primary": "#ffffff",
+                "tertiary-fixed": "#ffdbcf",
+                "on-tertiary-container": "#fffbff",
+                "surface-container": "#f0eded",
+                "on-error-container": "#93000a",
+                "on-error": "#ffffff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "xl": "2rem",
+                "gutter": "1rem",
+                "xs": "0.25rem",
+                "sm": "0.5rem",
+                "md": "1rem",
+                "lg": "1.5rem",
+                "container-max": "1140px",
+                "xxl": "3rem"
+        },
+        "fontFamily": {
+                "headline-lg": ["Inter"],
+                "label-xs": ["Inter"],
+                "subheading-sm": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "heading-md": ["Inter"],
+                "body-base": ["Inter"],
+                "caption-xs": ["Inter"],
+                "chart-micro": ["Inter"]
+        },
+        "fontSize": {
+                "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                "label-xs": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                "subheading-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "heading-md": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "caption-xs": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                "chart-micro": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  .fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .input-transition { transition: all 150ms ease-out; }
+  .input-transition:focus-within { border-color: #2a78d6; box-shadow: 0 0 0 1px #2a78d6; }
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body-base min-h-screen">
+<!-- Top NavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant h-16 flex items-center px-gutter transition-all duration-150 ease-out">
+<div class="flex justify-between items-center w-full max-w-container-max mx-auto">
+<div class="font-headline-lg text-primary">Kinetic Finance</div>
+<div class="flex items-center gap-md">
+<span class="flex items-center gap-xs text-on-surface-variant font-caption-xs px-2 py-1 rounded-full bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-[14px]">cloud_done</span> Saved to device
+      </span>
+<button class="font-label-xs text-primary hover:text-primary-container transition-colors">Log in</button>
+</div>
+</div>
+</nav>
+<!-- Sticky TopAppBar -->
+<div class="sticky top-16 w-full z-40 bg-surface-container-lowest border-b border-outline-variant shadow-sm shadow-black/5 transition-all duration-420 ease-out flex flex-col w-full max-w-container-max mx-auto px-gutter py-md mt-16">
+<div class="flex justify-between items-center w-full mb-md">
+<div class="flex gap-lg">
+<div class="flex flex-col">
+<span class="font-label-xs text-on-surface-variant uppercase">Retirement Age</span>
+<span class="font-headline-lg tabular-nums">62</span>
+</div>
+<div class="w-px bg-outline-variant h-8 self-center"></div>
+<div class="flex flex-col">
+<span class="font-label-xs text-on-surface-variant uppercase">Monthly Savings Goal</span>
+<span class="font-headline-lg tabular-nums">S$2,340</span>
+</div>
+<div class="w-px bg-outline-variant h-8 self-center"></div>
+<div class="flex flex-col">
+<span class="font-label-xs text-on-surface-variant uppercase">Net Worth</span>
+<span class="font-headline-lg tabular-nums text-primary">S$214,800</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="relative w-10 h-10">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-surface-variant" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="100" stroke-dashoffset="57" stroke-width="3"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-chart-micro tabular-nums">43%</span>
+</div>
+</div>
+</div>
+<div class="flex gap-xl relative font-label-xs w-full overflow-x-auto no-scrollbar">
+<button class="text-on-surface-variant pb-2 hover:text-primary whitespace-nowrap">Income</button>
+<button class="text-on-surface-variant pb-2 hover:text-primary whitespace-nowrap">Expenses</button>
+<button class="text-primary border-b-2 border-primary pb-2 whitespace-nowrap relative">
+      CPF
+    </button>
+<button class="text-outline flex items-center gap-xs pb-2 cursor-not-allowed whitespace-nowrap">
+      SRS <span class="material-symbols-outlined text-[14px]">lock</span>
+</button>
+<button class="text-outline flex items-center gap-xs pb-2 cursor-not-allowed whitespace-nowrap">
+      Property <span class="material-symbols-outlined text-[14px]">lock</span>
+</button>
+<button class="text-outline flex items-center gap-xs pb-2 cursor-not-allowed whitespace-nowrap">
+      Assets <span class="material-symbols-outlined text-[14px]">lock</span>
+</button>
+<button class="text-outline flex items-center gap-xs pb-2 cursor-not-allowed whitespace-nowrap">
+      Assumptions <span class="material-symbols-outlined text-[14px]">lock</span>
+</button>
+</div>
+</div>
+<!-- Main Content -->
+<main class="max-w-container-max mx-auto px-gutter py-xl">
+<p class="font-body-base text-on-surface-variant max-w-3xl mb-xl fade-in-up">
+    Special and MediSave account balances and contributions, projected to a Retirement Account at 65. The CPF LIFE payout is read off the official estimator, not derived.
+  </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-start">
+<!-- Form Area (2 cols) -->
+<div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-md fade-in-up" style="animation-delay: 100ms;">
+<!-- Field 1 -->
+<div class="flex flex-col gap-xs">
+<label class="font-caption-xs text-on-surface-variant flex items-center gap-xs">
+          Special Account balance
+          <span class="bg-surface-container text-outline px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold">Seeded</span>
+</label>
+<div class="relative flex items-center bg-surface-container-lowest border border-[#e6e6e6] rounded input-transition overflow-hidden">
+<span class="pl-3 pr-1 text-on-surface-variant font-body-base">S$</span>
+<input class="w-full py-2 bg-transparent border-none focus:ring-0 tabular-nums font-body-base text-on-surface" type="text" value="46,600"/>
+</div>
+</div>
+<!-- Field 2 -->
+<div class="flex flex-col gap-xs">
+<label class="font-caption-xs text-on-surface-variant flex items-center gap-xs">
+          MediSave balance
+          <span class="bg-surface-container text-outline px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold">Seeded</span>
+</label>
+<div class="relative flex items-center bg-surface-container-lowest border border-[#e6e6e6] rounded input-transition overflow-hidden">
+<span class="pl-3 pr-1 text-on-surface-variant font-body-base">S$</span>
+<input class="w-full py-2 bg-transparent border-none focus:ring-0 tabular-nums font-body-base text-on-surface" type="text" value="63,000"/>
+</div>
+</div>
+<!-- Field 3 -->
+<div class="flex flex-col gap-xs group relative">
+<label class="font-caption-xs text-on-surface-variant flex items-center gap-xs cursor-help">
+          Monthly SA contribution
+          <span class="material-symbols-outlined text-[14px]">info</span>
+<span class="bg-surface-container text-outline px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold">Seeded</span>
+</label>
+<div class="relative flex items-center bg-surface-container-lowest border border-[#e6e6e6] rounded input-transition overflow-hidden">
+<span class="pl-3 pr-1 text-on-surface-variant font-body-base">S$</span>
+<input class="w-full py-2 bg-transparent border-none focus:ring-0 tabular-nums font-body-base text-on-surface" type="text" value="560"/>
+</div>
+<div class="absolute bottom-full left-0 mb-2 w-64 p-2 bg-inverse-surface text-inverse-on-surface font-caption-xs rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 shadow-sm">
+          The compulsory contribution from your payslip.
+        </div>
+</div>
+<!-- Field 4 -->
+<div class="flex flex-col gap-xs group relative">
+<label class="font-caption-xs text-on-surface-variant flex items-center gap-xs cursor-help">
+          Monthly MediSave contribution
+          <span class="material-symbols-outlined text-[14px]">info</span>
+<span class="bg-surface-container text-outline px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold">Seeded</span>
+</label>
+<div class="relative flex items-center bg-surface-container-lowest border border-[#e6e6e6] rounded input-transition overflow-hidden">
+<span class="pl-3 pr-1 text-on-surface-variant font-body-base">S$</span>
+<input class="w-full py-2 bg-transparent border-none focus:ring-0 tabular-nums font-body-base text-on-surface text-outline" type="text" value="0"/>
+</div>
+<div class="absolute bottom-full left-0 mb-2 w-64 p-2 bg-inverse-surface text-inverse-on-surface font-caption-xs rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 shadow-sm">
+          Zero if your MediSave already sits at the Basic Healthcare Sum.
+        </div>
+</div>
+<!-- Field 5 -->
+<div class="flex flex-col gap-xs">
+<label class="font-caption-xs text-on-surface-variant flex items-center gap-xs">
+          Current Basic Healthcare Sum
+          <span class="bg-surface-container text-outline px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold">Seeded</span>
+</label>
+<div class="relative flex items-center bg-surface-container-lowest border border-[#e6e6e6] rounded input-transition overflow-hidden bg-surface-container-low">
+<span class="pl-3 pr-1 text-on-surface-variant font-body-base">S$</span>
+<input class="w-full py-2 bg-transparent border-none focus:ring-0 tabular-nums font-body-base text-on-surface-variant cursor-not-allowed" readonly="" type="text" value="75,500"/>
+</div>
+</div>
+<!-- Field 6 -->
+<div class="flex flex-col gap-xs">
+<label class="font-caption-xs text-on-surface-variant flex items-center gap-xs">
+          SA / MA interest rate
+          <span class="bg-surface-container text-outline px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold">Seeded</span>
+</label>
+<div class="relative flex items-center bg-surface-container-lowest border border-[#e6e6e6] rounded input-transition overflow-hidden bg-surface-container-low">
+<input class="w-full py-2 pl-3 bg-transparent border-none focus:ring-0 tabular-nums font-body-base text-on-surface-variant cursor-not-allowed text-right" readonly="" type="text" value="4.0"/>
+<span class="pr-3 pl-1 text-on-surface-variant font-body-base">%</span>
+</div>
+</div>
+<!-- Field 7 -->
+<div class="flex flex-col gap-xs">
+<label class="font-caption-xs text-on-surface-variant flex items-center gap-xs">
+          Annual cash top-up to CPF
+          <span class="bg-surface-container text-outline px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold">Seeded</span>
+</label>
+<div class="relative flex items-center bg-surface-container-lowest border border-[#e6e6e6] rounded input-transition overflow-hidden">
+<span class="pl-3 pr-1 text-on-surface-variant font-body-base">S$</span>
+<input class="w-full py-2 bg-transparent border-none focus:ring-0 tabular-nums font-body-base text-on-surface" type="text" value="8,000"/>
+</div>
+</div>
+<!-- Field 8 (Highlighted) -->
+<div class="md:col-span-2 mt-sm p-md bg-primary-fixed rounded-lg border border-primary-fixed-dim group relative">
+<div class="flex justify-between items-start mb-sm">
+<label class="font-subheading-sm text-on-primary-fixed flex items-center gap-xs cursor-help">
+            Monthly CPF LIFE payout from 65
+            <span class="material-symbols-outlined text-[16px]">info</span>
+</label>
+<a class="flex items-center gap-xs text-primary font-caption-xs bg-surface-container-lowest px-2 py-1 rounded-full border border-primary-fixed-dim hover:bg-surface-container-low transition-colors" href="#">
+            Open CPF LIFE estimator <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<div class="relative flex items-center bg-surface-container-lowest border-2 border-primary rounded-md input-transition overflow-hidden shadow-sm">
+<span class="pl-4 pr-1 text-on-surface-variant font-heading-md font-semibold">S$</span>
+<input class="w-full py-3 bg-transparent border-none focus:ring-0 tabular-nums font-heading-md font-semibold text-primary" type="text" value="1,610"/>
+</div>
+<div class="absolute top-full left-0 mt-2 w-72 p-3 bg-inverse-surface text-inverse-on-surface font-caption-xs rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 shadow-md">
+          Read this off the CPF LIFE payout estimator based on your projected Retirement Account balance.
+        </div>
+</div>
+</div>
+<!-- Projection Card (Right Col) -->
+<div class="md:col-span-1 bg-surface-container-lowest border border-[#e6e6e6] rounded-xl p-lg flex flex-col gap-md fade-in-up" style="animation-delay: 200ms;">
+<div class="text-center">
+<h3 class="font-caption-xs text-on-surface-variant uppercase tracking-wide">Your Retirement Account at 65</h3>
+<div class="font-headline-lg tabular-nums text-on-surface mt-xs">S$426,900</div>
+</div>
+<!-- Simple Chart Vis -->
+<div class="w-full h-8 bg-surface-container rounded-full flex overflow-hidden my-sm">
+<div class="bg-primary h-full" style="width: 45%;" title="SA Base"></div>
+<div class="bg-primary-container h-full" style="width: 30%;" title="MA Base"></div>
+<div class="bg-[#76f7bc] h-full" style="width: 25%;" title="Interest"></div>
+</div>
+<div class="flex justify-between font-chart-micro text-on-surface-variant">
+<span>Contributions</span>
+<span>Interest Compounding</span>
+</div>
+<div class="bg-[#e6fcf5] rounded p-sm flex items-start gap-sm border border-[#b2f2bb] mt-sm">
+<span class="material-symbols-outlined text-[#0ca678] text-[20px]">check_circle</span>
+<p class="font-caption-xs text-[#005236]">Consistent with a CPF LIFE payout of about S$1,610/month.</p>
+</div>
+<div class="border-t border-outline-variant pt-sm mt-auto text-center">
+<span class="font-chart-micro text-outline">CPF parameters last checked for 2026.</span>
+</div>
+</div>
+</div>
+</main>
+<script>
+  // Simple count up animation for primary numbers
+  document.addEventListener("DOMContentLoaded", () => {
+    const animateValue = (obj, start, end, duration) => {
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        // Easing out
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(progress * (end - start) + start);
+        // Format with commas if it's a large number
+        if(end > 1000) {
+            obj.innerHTML = current.toLocaleString();
+        } else {
+            obj.innerHTML = current;
+        }
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+             if(end > 1000) {
+                obj.innerHTML = end.toLocaleString();
+            } else {
+                obj.innerHTML = end;
+            }
+        }
+      };
+      window.requestAnimationFrame(step);
+    };
+
+    // Find all headline numbers to animate (just a subtle effect on load)
+    const bigNums = document.querySelectorAll('.font-headline-lg.tabular-nums');
+    bigNums.forEach(num => {
+      const text = num.innerText.replace(/[^0-9]/g, '');
+      if(text) {
+          const val = parseInt(text, 10);
+          if(val > 0) {
+              const span = document.createElement('span');
+              num.innerHTML = '';
+              // retain currency symbol if it existed
+              if(num.innerText.includes('S$') || num.innerHTML.includes('S$')) {
+                  num.appendChild(document.createTextNode('S$'));
+              }
+              num.appendChild(span);
+              animateValue(span, 0, val, 420);
+          }
+      }
+    });
+  });
+</script>
+</body></html>

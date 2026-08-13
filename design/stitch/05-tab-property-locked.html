@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SG Retirement Planner - Property</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#eae8e7",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-highest": "#e4e2e1",
+                        "primary-container": "#2474d2",
+                        "on-surface-variant": "#414752",
+                        "on-background": "#1b1c1c",
+                        "secondary-container": "#76f7bc",
+                        "outline-variant": "#c1c6d4",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcf",
+                        "surface-dim": "#dcd9d9",
+                        "on-secondary-container": "#00714c",
+                        "inverse-on-surface": "#f3f0f0",
+                        "on-primary-container": "#fefcff",
+                        "background": "#fbf9f8",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1b1c1c",
+                        "tertiary-container": "#c74e1b",
+                        "surface": "#fbf9f8",
+                        "secondary-fixed": "#79fabf",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#a8c8ff",
+                        "secondary-fixed-dim": "#5adda4",
+                        "tertiary": "#a53600",
+                        "outline": "#727784",
+                        "on-tertiary-fixed-variant": "#812900",
+                        "secondary": "#006c49",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container": "#f0eded",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f6f3f2",
+                        "primary": "#005bb0",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fbf9f8",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001b3c",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "surface-variant": "#e4e2e1",
+                        "on-primary-fixed-variant": "#00468a",
+                        "primary-fixed-dim": "#a8c8ff",
+                        "primary-fixed": "#d5e3ff",
+                        "inverse-surface": "#303030",
+                        "surface-tint": "#005eb4"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "xl": "2rem",
+                        "xs": "0.25rem",
+                        "lg": "1.5rem",
+                        "container-max": "1140px",
+                        "md": "1rem",
+                        "sm": "0.5rem",
+                        "xxl": "3rem",
+                        "gutter": "1rem"
+                    },
+                    fontFamily: {
+                        "subheading-sm": ["Inter"],
+                        "caption-xs": ["Inter"],
+                        "heading-md": ["Inter"],
+                        "label-xs": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "chart-micro": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-base": ["Inter"]
+                    },
+                    fontSize: {
+                        "subheading-sm": ["16px", { lineHeight: "24px", fontWeight: "600" }],
+                        "caption-xs": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+                        "heading-md": ["20px", { lineHeight: "28px", fontWeight: "700" }],
+                        "label-xs": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "700" }],
+                        "chart-micro": ["11px", { lineHeight: "14px", fontWeight: "500" }],
+                        "headline-lg": ["28px", { lineHeight: "36px", fontWeight: "700" }],
+                        "body-base": ["14px", { lineHeight: "20px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Blur transition for unlock */
+        .blur-panel {
+            transition: filter 420ms ease-out, opacity 420ms ease-out;
+            filter: blur(8px);
+            pointer-events: none;
+            user-select: none;
+        }
+        
+        .blur-panel.unlocked {
+            filter: blur(0);
+            pointer-events: auto;
+            user-select: auto;
+        }
+
+        /* Padlock animation */
+        .padlock-icon {
+            transition: transform 260ms ease-out;
+        }
+        .lock-tab:hover .padlock-icon {
+            transform: translateY(-2px) rotate(-6deg);
+        }
+        
+        /* Tweening utilities */
+        .tween-value {
+            transition: opacity 200ms;
+        }
+        
+        /* Form inputs styling */
+        .planner-input {
+            transition: all 150ms ease;
+        }
+        .planner-input:focus {
+            outline: none;
+            border-color: #005bb0; /* primary */
+            box-shadow: 0 0 0 1px #005bb0;
+        }
+        
+        /* Custom scrollbar for tabs */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base antialiased min-h-screen flex flex-col items-center">
+<!-- TopNavBar (Semantic Shell) -->
+<header class="bg-surface-container-low/80 backdrop-blur-md text-primary font-headline-lg-mobile text-headline-lg-mobile tabular-nums fixed top-0 w-full h-16 border-b border-outline-variant flex justify-between items-center px-md max-w-container-max mx-auto z-50 transition-colors duration-150">
+<div class="font-heading-md text-heading-md text-primary font-bold">
+            SG Retirement Planner
+        </div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-surface-container-highest rounded-full text-on-surface-variant font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-[16px]">cloud_done</span>
+                Saved to device
+            </div>
+<button class="font-label-xs text-label-xs font-semibold text-primary hover:text-primary-container transition-colors">
+                Log in
+            </button>
+<div class="flex gap-2">
+<button class="p-1 hover:bg-surface-container-high rounded-full transition-colors duration-150 text-on-surface-variant group">
+<span class="material-symbols-outlined group-active:scale-95 transition-transform duration-150 ease-out">notifications</span>
+</button>
+<button class="p-1 hover:bg-surface-container-high rounded-full transition-colors duration-150 text-on-surface-variant group">
+<span class="material-symbols-outlined group-active:scale-95 transition-transform duration-150 ease-out">help</span>
+</button>
+<button class="p-1 hover:bg-surface-container-high rounded-full transition-colors duration-150 text-on-surface-variant group">
+<span class="material-symbols-outlined group-active:scale-95 transition-transform duration-150 ease-out">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Sticky Summary Strip -->
+<div class="sticky top-16 w-full h-16 bg-surface border-b border-outline-variant z-40 flex items-center justify-center px-md">
+<div class="w-full max-w-container-max flex items-center justify-between">
+<div class="flex items-center gap-xl overflow-x-auto hide-scrollbar whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-caption-xs text-caption-xs text-outline tracking-wider uppercase">Retirement Age</span>
+<span class="font-subheading-sm text-subheading-sm text-on-background tabular-nums tween-value" id="summary-age">62</span>
+</div>
+<div class="w-px h-8 bg-outline-variant/50 hidden sm:block"></div>
+<div class="flex flex-col">
+<span class="font-caption-xs text-caption-xs text-outline tracking-wider uppercase">Monthly Savings Goal</span>
+<span class="font-subheading-sm text-subheading-sm text-on-background tabular-nums tween-value" id="summary-savings">S$2,340</span>
+</div>
+<div class="w-px h-8 bg-outline-variant/50 hidden md:block"></div>
+<div class="flex flex-col hidden md:flex">
+<span class="font-caption-xs text-caption-xs text-outline tracking-wider uppercase">Net Worth</span>
+<span class="font-subheading-sm text-subheading-sm text-on-background tabular-nums tween-value" id="summary-networth">S$214,800</span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0 pl-md">
+<div class="relative w-8 h-8 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="43, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-chart-micro text-chart-micro text-secondary font-bold">43%</span>
+</div>
+<span class="font-caption-xs text-caption-xs text-secondary hidden sm:inline">Saved</span>
+</div>
+</div>
+</div>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-container-max flex-1 flex flex-col mt-xl px-md sm:px-lg lg:px-xl pb-xxl">
+<!-- Horizontal Tab Bar (Replaces SideNav for this focused layout) -->
+<nav class="w-full border-b border-outline-variant mb-lg relative overflow-x-auto hide-scrollbar">
+<ul class="flex items-center min-w-max gap-8 px-2 relative" id="tab-list">
+<li class="pb-3 text-on-surface-variant hover:text-on-background transition-colors cursor-pointer group">
+<span class="font-subheading-sm text-subheading-sm">Income</span>
+</li>
+<li class="pb-3 text-on-surface-variant hover:text-on-background transition-colors cursor-pointer group">
+<span class="font-subheading-sm text-subheading-sm">Expenses</span>
+</li>
+<li class="pb-3 text-on-surface-variant hover:text-on-background transition-colors cursor-pointer group">
+<span class="font-subheading-sm text-subheading-sm">CPF</span>
+</li>
+<li class="pb-3 text-on-surface-variant hover:text-on-background transition-colors cursor-pointer lock-tab flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-outline padlock-icon">lock</span>
+<span class="font-subheading-sm text-subheading-sm">SRS</span>
+</li>
+<li class="pb-3 text-primary font-bold relative cursor-default flex items-center gap-1 active-tab" id="tab-property">
+<span class="material-symbols-outlined text-[18px] filled text-primary" id="property-lock-icon">lock_open</span>
+<span class="font-subheading-sm text-subheading-sm">Property</span>
+<!-- Active Indicator Underline -->
+<div class="absolute bottom-[-1px] left-0 w-full h-[3px] bg-primary rounded-t-sm"></div>
+</li>
+<li class="pb-3 text-on-surface-variant hover:text-on-background transition-colors cursor-pointer lock-tab flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-outline padlock-icon">lock</span>
+<span class="font-subheading-sm text-subheading-sm">Other Assets</span>
+</li>
+<li class="pb-3 text-on-surface-variant hover:text-on-background transition-colors cursor-pointer lock-tab flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-outline padlock-icon">lock</span>
+<span class="font-subheading-sm text-subheading-sm">Assumptions</span>
+</li>
+</ul>
+</nav>
+<!-- Property Panel (Locked/Premium State) -->
+<div class="w-full max-w-2xl mx-auto relative rounded-xl border border-outline-variant bg-surface overflow-hidden shadow-sm">
+<!-- Context Banner -->
+<div class="bg-tertiary-fixed p-6 border-b border-outline-variant/30 flex items-start gap-4" id="premium-banner">
+<div class="bg-surface/50 p-2 rounded-full shrink-0">
+<span class="material-symbols-outlined text-tertiary">lock</span>
+</div>
+<div>
+<h2 class="font-heading-md text-heading-md text-on-tertiary-fixed-variant mb-1">
+                        We've assumed you own an HDB flat worth S$520,000 with S$2,100 a month still to pay. Unlock to use your real numbers.
+                    </h2>
+<p class="font-body-base text-body-base text-on-tertiary-fixed-variant/80">
+                        This single assumption moves your retirement age by about 3 years.
+                    </p>
+</div>
+</div>
+<!-- The Form (Frosted initially) -->
+<div class="p-lg md:p-xl relative">
+<div class="blur-panel space-y-6" id="form-content">
+<!-- Property Value -->
+<div class="flex flex-col gap-2">
+<label class="font-subheading-sm text-subheading-sm text-on-surface flex items-center gap-2">
+                            Current estimated value
+                            <span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant rounded font-caption-xs text-caption-xs">Assumed</span>
+</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-outline font-body-base text-body-base">S$</span>
+<input class="planner-input w-full pl-9 pr-4 py-2 bg-surface border border-outline-variant rounded-lg font-body-base text-body-base text-on-surface tabular-nums" disabled="" type="text" value="520,000"/>
+</div>
+</div>
+<hr class="border-outline-variant/50"/>
+<!-- Mortgage Phase 1 -->
+<div class="flex flex-col gap-2">
+<label class="font-subheading-sm text-subheading-sm text-on-surface flex items-center gap-2">
+                            Monthly mortgage, now to 65
+                            <span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant rounded font-caption-xs text-caption-xs">Assumed</span>
+</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-outline font-body-base text-body-base">S$</span>
+<input class="planner-input w-full pl-9 pr-4 py-2 bg-surface border border-outline-variant rounded-lg font-body-base text-body-base text-on-surface tabular-nums" disabled="" type="text" value="2,100"/>
+</div>
+</div>
+<!-- Mortgage Phase 2 -->
+<div class="flex flex-col gap-2">
+<label class="font-subheading-sm text-subheading-sm text-on-surface flex items-center gap-2">
+                            Monthly mortgage, 65 to 75
+                            <span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant rounded font-caption-xs text-caption-xs">Assumed</span>
+</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-outline font-body-base text-body-base">S$</span>
+<input class="planner-input w-full pl-9 pr-4 py-2 bg-surface border border-outline-variant rounded-lg font-body-base text-body-base text-on-surface tabular-nums" disabled="" type="text" value="0"/>
+</div>
+</div>
+<!-- Mortgage Phase 3 -->
+<div class="flex flex-col gap-2">
+<label class="font-subheading-sm text-subheading-sm text-on-surface flex items-center gap-2">
+                            Monthly mortgage, 75 onwards
+                            <span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant rounded font-caption-xs text-caption-xs">Assumed</span>
+</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-outline font-body-base text-body-base">S$</span>
+<input class="planner-input w-full pl-9 pr-4 py-2 bg-surface border border-outline-variant rounded-lg font-body-base text-body-base text-on-surface tabular-nums" disabled="" type="text" value="0"/>
+</div>
+</div>
+</div>
+<!-- Paywall Overlay -->
+<div class="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 bg-surface/20" id="paywall-overlay">
+<div class="bg-surface border border-outline-variant rounded-xl p-8 shadow-md max-w-sm w-full text-center flex flex-col items-center">
+<button class="w-full bg-primary hover:bg-[#1c62b8] text-white font-subheading-sm text-subheading-sm py-3 px-6 rounded-lg transition-all duration-150 active:scale-[0.98] mb-2 shadow-sm flex items-center justify-center gap-2" id="unlock-btn">
+<span class="material-symbols-outlined text-[18px]">lock_open</span>
+                            Unlock for S$2.50 a month
+                        </button>
+<p class="font-caption-xs text-caption-xs text-on-surface-variant mb-6">About a kopi. Cancel any time.</p>
+<a class="font-label-xs text-label-xs text-primary hover:text-primary-container bg-transparent hover:bg-surface-container-low px-4 py-2 rounded transition-colors mb-6" href="#">
+                            What else do I get?
+                        </a>
+<div class="w-full space-y-3 text-left border-t border-outline-variant/40 pt-6">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-body-base text-body-base text-on-surface-variant text-sm">Unlocks all restricted tabs</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-body-base text-body-base text-on-surface-variant text-sm">CSV/Google Sheets export</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-body-base text-body-base text-on-surface-variant text-sm">Keep plan if you cancel</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for unlocking
+        document.getElementById('unlock-btn').addEventListener('click', function() {
+            const overlay = document.getElementById('paywall-overlay');
+            const formContent = document.getElementById('form-content');
+            const inputs = formContent.querySelectorAll('input');
+            const badges = formContent.querySelectorAll('.bg-surface-container-highest');
+            const banner = document.getElementById('premium-banner');
+            
+            // Fade out overlay
+            overlay.style.transition = 'opacity 300ms ease-out';
+            overlay.style.opacity = '0';
+            
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                
+                // Remove blur
+                formContent.classList.add('unlocked');
+                
+                // Enable inputs
+                inputs.forEach(input => {
+                    input.removeAttribute('disabled');
+                    // Small visual bump to show they are active
+                    input.style.transform = 'scale(1.01)';
+                    setTimeout(() => input.style.transform = 'scale(1)', 150);
+                });
+
+                // Change badges from Assumed to Editable context visually
+                badges.forEach(badge => {
+                    badge.textContent = 'Editable';
+                    badge.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+                    badge.classList.add('bg-primary-fixed', 'text-on-primary-fixed');
+                });
+                
+                // Collapse banner gently
+                banner.style.transition = 'all 420ms ease-out';
+                banner.style.opacity = '0';
+                banner.style.height = banner.offsetHeight + 'px';
+                setTimeout(() => {
+                    banner.style.height = '0px';
+                    banner.style.padding = '0px';
+                    banner.style.border = 'none';
+                    banner.style.overflow = 'hidden';
+                }, 10);
+
+                // Simulate a slight number tweening on summary (fake update on unlock)
+                const savings = document.getElementById('summary-savings');
+                savings.style.opacity = '0.5';
+                setTimeout(() => {
+                    savings.textContent = 'S$2,340'; // Re-render to same for demo, but blinks to show live connection
+                    savings.style.opacity = '1';
+                }, 200);
+
+            }, 300);
+        });
+    </script>
+</body></html>

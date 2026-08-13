@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SG Retirement Planner - Subscription</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#ffb59b",
+                      "tertiary": "#a53600",
+                      "outline": "#727784",
+                      "primary-container": "#2474d2",
+                      "on-tertiary-container": "#fffbff",
+                      "background": "#fbf9f8",
+                      "tertiary-container": "#c74e1b",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#00714c",
+                      "inverse-primary": "#a8c8ff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed": "#380d00",
+                      "on-primary-fixed-variant": "#00468a",
+                      "surface-bright": "#fbf9f8",
+                      "tertiary-fixed": "#ffdbcf",
+                      "on-background": "#1b1c1c",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#303030",
+                      "surface-tint": "#005eb4",
+                      "on-surface": "#1b1c1c",
+                      "secondary-fixed": "#79fabf",
+                      "primary-fixed": "#d5e3ff",
+                      "on-surface-variant": "#414752",
+                      "inverse-on-surface": "#f3f0f0",
+                      "secondary-fixed-dim": "#5adda4",
+                      "outline-variant": "#c1c6d4",
+                      "error-container": "#ffdad6",
+                      "primary": "#005bb0",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#812900",
+                      "primary-fixed-dim": "#a8c8ff",
+                      "secondary": "#006c49",
+                      "surface-container-highest": "#e4e2e1",
+                      "on-primary-container": "#fefcff",
+                      "surface-dim": "#dcd9d9",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f6f3f2",
+                      "on-primary-fixed": "#001b3c",
+                      "surface-container": "#f0eded",
+                      "on-secondary-fixed-variant": "#005236",
+                      "surface-container-high": "#eae8e7",
+                      "surface-variant": "#e4e2e1",
+                      "surface": "#fbf9f8",
+                      "on-secondary-fixed": "#002113",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "secondary-container": "#76f7bc"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "1rem",
+                      "xxl": "3rem",
+                      "xl": "2rem",
+                      "sm": "0.5rem",
+                      "gutter": "1rem",
+                      "xs": "0.25rem",
+                      "container-max": "1140px",
+                      "lg": "1.5rem"
+              },
+              "fontFamily": {
+                      "subheading-sm": [
+                              "Inter"
+                      ],
+                      "label-xs": [
+                              "Inter"
+                      ],
+                      "heading-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "caption-xs": [
+                              "Inter"
+                      ],
+                      "chart-micro": [
+                              "Inter"
+                      ],
+                      "body-base": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "subheading-sm": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-xs": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "heading-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "caption-xs": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "chart-micro": [
+                              "11px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-base": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            font-variant-numeric: tabular-nums;
+        }
+        .modal-enter {
+            animation: modalEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes modalEnter {
+            from {
+                opacity: 0;
+                transform: scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .backdrop-blur-anim {
+            animation: blurEnter 420ms ease-out forwards;
+        }
+        @keyframes blurEnter {
+            from {
+                backdrop-filter: blur(0px);
+                background-color: rgba(251, 249, 248, 0);
+            }
+            to {
+                backdrop-filter: blur(8px);
+                background-color: rgba(251, 249, 248, 0.6);
+            }
+        }
+        .check-anim {
+            stroke-dasharray: 20;
+            stroke-dashoffset: 20;
+            animation: drawCheck 400ms ease-out forwards;
+        }
+        @keyframes drawCheck {
+            to { stroke-dashoffset: 0; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen relative overflow-hidden">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface-dim font-body-base text-body-base fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center h-16 px-gutter max-w-container-max mx-auto left-0 right-0">
+<div class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed-dim">
+            SG Retirement Planner
+        </div>
+<div class="flex items-center gap-md">
+<span class="font-label-xs text-label-xs bg-surface-container-highest px-3 py-1 rounded-full text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">cloud_done</span> Saved
+            </span>
+<button class="font-subheading-sm text-subheading-sm text-primary hover:bg-surface-container transition-all duration-150 ease-out active:scale-95 px-4 py-2 rounded">
+                Log in
+            </button>
+</div>
+</nav>
+<!-- TopAppBar (Summary Strip & Navigation) -->
+<div class="bg-surface-container-lowest dark:bg-surface-container sticky top-16 w-full z-40 border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none flex flex-col w-full max-w-container-max mx-auto px-gutter py-md transition-all duration-420 ease-out">
+<!-- Summary Strip -->
+<div class="flex justify-between items-center mb-xl">
+<div class="flex flex-col">
+<span class="font-caption-xs text-caption-xs text-on-surface-variant uppercase tracking-wider">Retirement Age</span>
+<span class="font-headline-lg text-headline-lg font-bold text-on-background">62</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-caption-xs text-caption-xs text-on-surface-variant uppercase tracking-wider">Monthly Savings Goal</span>
+<span class="font-headline-lg text-headline-lg font-bold text-on-background">S$2,340</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-caption-xs text-caption-xs text-on-surface-variant uppercase tracking-wider">Net Worth</span>
+<span class="font-headline-lg text-headline-lg font-bold text-primary">S$214,800</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<div class="flex gap-xl border-b border-outline-variant dark:border-outline">
+<a class="font-label-xs text-label-xs text-on-surface-variant dark:text-on-surface-variant pb-2 hover:text-primary transition-colors" href="#">Income</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant dark:text-on-surface-variant pb-2 hover:text-primary transition-colors" href="#">Expenses</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant dark:text-on-surface-variant pb-2 hover:text-primary transition-colors" href="#">CPF</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant dark:text-on-surface-variant pb-2 hover:text-primary transition-colors" href="#">SRS</a>
+<a class="font-label-xs text-label-xs text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-2 hover:text-primary transition-colors" href="#">Property</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant dark:text-on-surface-variant pb-2 hover:text-primary transition-colors" href="#">Other assets</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant dark:text-on-surface-variant pb-2 hover:text-primary transition-colors" href="#">Assumptions</a>
+</div>
+</div>
+<!-- Blurred Background Content (Simulating Property Tab) -->
+<main class="max-w-container-max mx-auto px-gutter py-xxl grid grid-cols-3 gap-md opacity-30 select-none pointer-events-none">
+<div class="col-span-2 space-y-md">
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-md h-64"></div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-md h-48"></div>
+</div>
+<div class="col-span-1 space-y-md">
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-md h-96"></div>
+</div>
+</main>
+<!-- Modal Backdrop -->
+<div class="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-anim pt-16">
+<!-- Modal Card -->
+<div class="bg-surface-container-lowest w-full max-w-[520px] rounded-lg border border-outline-variant shadow-sm relative modal-enter p-xl flex flex-col items-center text-center">
+<!-- Close Button -->
+<button aria-label="Close" class="absolute top-md right-md text-on-surface-variant hover:text-on-background transition-colors p-sm rounded hover:bg-surface-container">
+<span class="material-symbols-outlined">close</span>
+</button>
+<!-- Breadcrumb -->
+<div class="flex items-center gap-xs font-label-xs text-label-xs text-primary mb-xl bg-surface-container px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-[16px]">lock_open_right</span>
+<span>Unlocking: Property</span>
+</div>
+<!-- Header -->
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-background mb-xs">A kopi a month.</h2>
+<p class="font-body-base text-body-base text-on-surface-variant mb-xl">S$2.50 / month. Cancel any time.</p>
+<!-- Pricing -->
+<div class="mb-lg">
+<span class="text-[48px] font-bold tracking-tight text-on-background leading-none">S$2.50</span>
+<span class="font-body-base text-body-base text-on-surface-variant">/month</span>
+</div>
+<!-- Toggle -->
+<div class="bg-surface-container p-1 rounded-lg inline-flex mb-xl">
+<button class="px-4 py-2 rounded bg-surface-container-lowest text-on-background font-subheading-sm text-subheading-sm shadow-sm transition-all border border-outline-variant/20">Monthly</button>
+<button class="px-4 py-2 rounded text-on-surface-variant hover:text-on-background font-subheading-sm text-subheading-sm transition-all">Yearly (S$25 — 2 mos free)</button>
+</div>
+<!-- Benefits -->
+<ul class="text-left w-full space-y-md mb-xl">
+<li class="flex items-start gap-md">
+<svg class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path class="check-anim" d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0ms;"></path>
+</svg>
+<span class="font-body-base text-body-base text-on-background">SRS, Property and Other assets — your real numbers instead of our assumptions</span>
+</li>
+<li class="flex items-start gap-md">
+<svg class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path class="check-anim" d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 40ms;"></path>
+</svg>
+<span class="font-body-base text-body-base text-on-background">Override every model assumption</span>
+</li>
+<li class="flex items-start gap-md">
+<svg class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path class="check-anim" d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 80ms;"></path>
+</svg>
+<span class="font-body-base text-body-base text-on-background">Export to CSV and Google Sheets</span>
+</li>
+<li class="flex items-start gap-md">
+<svg class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path class="check-anim" d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 120ms;"></path>
+</svg>
+<span class="font-body-base text-body-base text-on-background">Your plan stays readable if you cancel</span>
+</li>
+</ul>
+<!-- Actions -->
+<button class="w-full bg-[#2a78d6] hover:bg-[#1c62b8] text-white font-subheading-sm text-subheading-sm py-3 rounded transition-all duration-150 active:scale-[0.98] mb-md flex items-center justify-center gap-sm">
+                Unlock and go back to Property
+            </button>
+<p class="font-caption-xs text-caption-xs text-on-surface-variant mb-md">
+                You already have an account, so there is nothing else to sign in to.
+            </p>
+<button class="font-subheading-sm text-subheading-sm text-primary hover:bg-surface-container px-4 py-2 rounded transition-colors duration-150">
+                Not now
+            </button>
+</div>
+</div>
+</body></html>

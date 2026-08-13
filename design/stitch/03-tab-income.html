@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SG Retirement Planner - Income</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Custom Tabular Numerals and Utilities */
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Focus Ring Animation */
+        .focus-ring-transition {
+            transition: box-shadow 120ms ease-in-out, border-color 120ms ease-in-out;
+        }
+        
+        /* Tweening/Staggering Animations Placeholder */
+        .fade-translate-in {
+            animation: fadeTranslate 420ms cubic-bezier(0, 0, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(6px);
+        }
+        
+        @keyframes fadeTranslate {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stagger-1 { animation-delay: 25ms; }
+        .stagger-2 { animation-delay: 50ms; }
+        .stagger-3 { animation-delay: 75ms; }
+        
+        /* Smooth interactions */
+        .interactive-hover {
+            transition: background-color 120ms ease-in-out, border-color 120ms ease-in-out, color 120ms ease-in-out;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1b1c1c",
+                        "on-secondary-container": "#00714c",
+                        "inverse-primary": "#a8c8ff",
+                        "on-primary-container": "#fefcff",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#005eb4",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-tertiary-fixed-variant": "#812900",
+                        "surface-bright": "#fbf9f8",
+                        "primary-fixed-dim": "#a8c8ff",
+                        "on-primary-fixed-variant": "#00468a",
+                        "surface-container-high": "#eae8e7",
+                        "primary-container": "#2474d2",
+                        "primary": "#005bb0",
+                        "tertiary-container": "#c74e1b",
+                        "surface-dim": "#dcd9d9",
+                        "surface-container": "#f0eded",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-primary-fixed": "#001b3c",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary-fixed": "#002113",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#414752",
+                        "inverse-on-surface": "#f3f0f0",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#727784",
+                        "secondary-fixed-dim": "#5adda4",
+                        "tertiary": "#a53600",
+                        "secondary": "#006c49",
+                        "secondary-container": "#76f7bc",
+                        "inverse-surface": "#303030",
+                        "background": "#fbf9f8",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#d5e3ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-variant": "#e4e2e1",
+                        "secondary-fixed": "#79fabf",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c1c6d4",
+                        "on-surface": "#1b1c1c",
+                        "surface": "#fbf9f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "0.25rem",
+                        "xl": "2rem",
+                        "md": "1rem",
+                        "lg": "1.5rem",
+                        "gutter": "1rem",
+                        "container-max": "1140px",
+                        "sm": "0.5rem",
+                        "xxl": "3rem"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "heading-md": ["Inter"],
+                        "subheading-sm": ["Inter"],
+                        "body-base": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "chart-micro": ["Inter"],
+                        "label-xs": ["Inter"],
+                        "caption-xs": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "heading-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "subheading-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-base": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "chart-micro": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "label-xs": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "caption-xs": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-base antialiased selection:bg-primary/20 selection:text-primary">
+<!-- JSON Component: TopAppBar (Hidden for focus flow, but we follow rules if we must. Hiding per mandate since this is task-focused, wait, no, "Redesign INPUT TABS screen". The user requested specific global Top Nav. I will render a custom Top Nav that matches the prompt's STICKY SUMMARY STRIP, but first output the TopAppBar if required? The mandate says "If designing a focused journey, hide the shell". This is an input form, but it's the main planner dashboard. I will implement the requested Sticky Summary Strip as the main header.) -->
+<!-- STICKY SUMMARY STRIP -->
+<header class="sticky top-0 z-40 w-full h-16 bg-background/80 backdrop-blur-md border-b border-outline-variant flex items-center justify-center">
+<div class="w-full max-w-[1140px] px-gutter flex items-center justify-between">
+<div class="flex items-center gap-xl">
+<!-- Retirement Age -->
+<div class="flex flex-col">
+<span class="font-caption-xs text-caption-xs text-on-surface-variant uppercase tracking-wider">Retirement Age</span>
+<span class="font-heading-md text-heading-md tabular-nums text-on-background" id="stat-ret-age">62</span>
+</div>
+<!-- Divider -->
+<div class="h-8 w-px bg-outline-variant/50"></div>
+<!-- Monthly Savings Goal -->
+<div class="flex flex-col">
+<span class="font-caption-xs text-caption-xs text-on-surface-variant uppercase tracking-wider">Monthly Savings Goal</span>
+<div class="flex items-center gap-2">
+<span class="font-heading-md text-heading-md tabular-nums text-on-background" id="stat-savings">S$2,340</span>
+<span class="material-symbols-outlined text-secondary text-[16px] animate-pulse">keyboard_arrow_up</span>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-8 w-px bg-outline-variant/50"></div>
+<!-- Net Worth -->
+<div class="flex flex-col">
+<span class="font-caption-xs text-caption-xs text-on-surface-variant uppercase tracking-wider">Net Worth</span>
+<span class="font-heading-md text-heading-md tabular-nums text-on-background" id="stat-nw">S$214,800</span>
+</div>
+</div>
+<!-- Progress / Status -->
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-2">
+<!-- 43% Ring SVG (Simulated) -->
+<svg class="transform -rotate-90" height="24" viewbox="0 0 24 24" width="24">
+<circle cx="12" cy="12" fill="none" r="10" stroke="#e4e2e1" stroke-width="3"></circle>
+<circle cx="12" cy="12" fill="none" r="10" stroke="#005bb0" stroke-dasharray="62.8" stroke-dashoffset="35.8" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<span class="font-label-xs text-label-xs text-on-surface-variant tabular-nums">43% complete</span>
+</div>
+<div class="bg-[#e6fcf5] text-[#0ca678] px-3 py-1 rounded-full font-label-xs text-label-xs border border-[#0ca678]/20 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span>
+                    Saved
+                </div>
+</div>
+</div>
+</header>
+<!-- MAIN CANVAS -->
+<main class="w-full max-w-[1140px] mx-auto pt-xl pb-xxl px-gutter">
+<!-- TAB BAR -->
+<nav aria-label="Tabs" class="flex border-b border-outline-variant mb-xl relative overflow-x-auto hide-scrollbar">
+<div class="flex min-w-full">
+<!-- Active: Income -->
+<a class="relative flex items-center gap-2 px-md py-3 text-primary font-subheading-sm text-subheading-sm whitespace-nowrap group" href="#">
+<span>Income</span>
+<span class="font-caption-xs text-caption-xs text-primary/70 tabular-nums">2/3</span>
+<!-- Active Indicator -->
+<div class="absolute bottom-[-1px] left-0 w-full h-[3px] bg-[#2a78d6] transition-all duration-260 ease-out" style="transform: translateX(0);"></div>
+</a>
+<!-- Expenses -->
+<a class="relative flex items-center gap-2 px-md py-3 text-on-surface-variant hover:text-on-background font-body-base text-body-base whitespace-nowrap interactive-hover" href="#">
+<span>Expenses</span>
+<span class="font-caption-xs text-caption-xs text-on-surface-variant/70 tabular-nums">0/4</span>
+</a>
+<!-- CPF -->
+<a class="relative flex items-center gap-2 px-md py-3 text-on-surface-variant hover:text-on-background font-body-base text-body-base whitespace-nowrap interactive-hover" href="#">
+<span>CPF</span>
+<span class="font-caption-xs text-caption-xs text-on-surface-variant/70 tabular-nums">1/5</span>
+</a>
+<!-- Locked: SRS -->
+<div class="relative flex items-center gap-2 px-md py-3 text-outline font-body-base text-body-base whitespace-nowrap cursor-not-allowed opacity-75">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>SRS</span>
+</div>
+<!-- Locked: Property -->
+<div class="relative flex items-center gap-2 px-md py-3 text-outline font-body-base text-body-base whitespace-nowrap cursor-not-allowed opacity-75">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>Property</span>
+</div>
+<!-- Locked: Other assets -->
+<div class="relative flex items-center gap-2 px-md py-3 text-outline font-body-base text-body-base whitespace-nowrap cursor-not-allowed opacity-75">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>Other assets</span>
+</div>
+<!-- Locked: Assumptions -->
+<div class="relative flex items-center gap-2 px-md py-3 text-outline font-body-base text-body-base whitespace-nowrap cursor-not-allowed opacity-75">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>Assumptions</span>
+</div>
+</div>
+</nav>
+<!-- ACTIVE PANEL -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-xl">
+<!-- LEFT FORM COLUMN (8 cols) -->
+<div class="col-span-1 md:col-span-8 flex flex-col gap-xl fade-translate-in">
+<div class="flex flex-col gap-2">
+<h1 class="font-headline-lg text-headline-lg text-on-background">Income</h1>
+<p class="font-body-base text-body-base text-on-surface-variant">You, your timeline, and what you put away each month. The model solves for the savings you need — this is where you tell it what you actually save.</p>
+</div>
+<!-- FORM GRID -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-lg gap-y-lg">
+<!-- Current Age (Seeded) -->
+<div class="flex flex-col gap-2 fade-translate-in stagger-1 relative">
+<div class="flex items-center justify-between">
+<label class="font-label-xs text-label-xs text-on-background font-semibold" for="current-age">Current age</label>
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider">Seeded</span>
+</div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-lg px-4 py-3 font-body-base text-body-base tabular-nums focus:outline-none focus:ring-0 focus:border-primary/50 text-on-surface-variant cursor-default" id="current-age" readonly="" type="text" value="32"/>
+</div>
+<!-- Target Retirement Age (Edited) -->
+<div class="flex flex-col gap-2 fade-translate-in stagger-1 relative">
+<div class="flex items-center justify-between">
+<label class="font-label-xs text-label-xs text-on-background font-semibold" for="ret-age-input">Target retirement age</label>
+<span class="text-outline text-[10px] uppercase font-medium tracking-wider">Edited 2 Aug 2026</span>
+</div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-base text-body-base tabular-nums focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary interactive-hover text-on-background" id="ret-age-input" type="text" value="62"/>
+<p class="font-caption-xs text-caption-xs text-on-surface-variant mt-1">The model plans your last paycheck for this age. Must be 65 or earlier.</p>
+</div>
+<!-- Current Monthly Savings (FOCUSED) -->
+<div class="flex flex-col gap-2 col-span-1 md:col-span-2 fade-translate-in stagger-2 relative">
+<label class="font-label-xs text-label-xs text-on-background font-semibold" for="monthly-savings">Current monthly savings</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="text-on-surface-variant font-body-base text-body-base">S$</span>
+</div>
+<!-- Applying focus ring as per prompt: 2px blue ring -->
+<input autofocus="" class="w-full bg-surface-container-lowest border border-primary rounded-lg pl-10 pr-4 py-3 font-body-base text-body-base tabular-nums focus:outline-none ring-2 ring-primary/20 text-on-background shadow-[0_0_0_2px_rgba(42,120,214,0.2)] focus-ring-transition" id="monthly-savings" type="text" value="1,800"/>
+</div>
+<p class="font-caption-xs text-caption-xs text-on-surface-variant mt-1">What you actually put away each month today — the scenario graph compares this against saving more or less.</p>
+<!-- STALENESS PROMPT -->
+<div class="mt-4 bg-[#e7f5ff] border border-[#d0ebff] rounded-lg p-4 flex items-center justify-between">
+<span class="font-body-base text-body-base text-[#00468a]">Last updated Dec 2025 — still S$1,800?</span>
+<div class="flex items-center gap-3">
+<button class="font-subheading-sm text-subheading-sm text-[#1c7ed6] hover:bg-[#d0ebff] px-3 py-1.5 rounded transition-colors duration-150">Yes, still right</button>
+<button class="font-subheading-sm text-subheading-sm text-on-surface-variant hover:bg-surface-container-high px-3 py-1.5 rounded transition-colors duration-150 border border-transparent hover:border-outline-variant">Update</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation Action -->
+<div class="flex justify-end mt-xl fade-translate-in stagger-3">
+<button class="font-subheading-sm text-subheading-sm text-[#2a78d6] hover:bg-surface-container-high px-5 py-2.5 rounded-lg transition-colors duration-150 flex items-center gap-2 border border-transparent">
+                        Next: Expenses <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- RIGHT PREVIEW COLUMN (4 cols) -->
+<div class="col-span-1 md:col-span-4 fade-translate-in stagger-2">
+<div class="bg-surface-container-lowest border border-[#e6e6e6] rounded-xl p-md flex flex-col gap-lg sticky top-24">
+<h3 class="font-subheading-sm text-subheading-sm text-on-background border-b border-outline-variant/50 pb-2">What this changes</h3>
+<!-- Preview Item 1 -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-caption-xs text-caption-xs text-on-surface-variant uppercase tracking-wider">Retirement Age</span>
+<div class="flex items-end gap-2">
+<span class="font-heading-md text-heading-md tabular-nums text-on-background">62</span>
+<span class="font-caption-xs text-caption-xs text-outline tabular-nums line-through mb-1">65</span>
+</div>
+</div>
+<!-- Sparkline placeholder -->
+<div class="w-16 h-8 flex items-end justify-between gap-0.5 opacity-60">
+<div class="w-1/4 bg-outline-variant h-1/2 rounded-t-sm"></div>
+<div class="w-1/4 bg-outline-variant h-2/3 rounded-t-sm"></div>
+<div class="w-1/4 bg-primary h-full rounded-t-sm"></div>
+</div>
+</div>
+<!-- Preview Item 2 -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-caption-xs text-caption-xs text-on-surface-variant uppercase tracking-wider">Monthly Savings Goal</span>
+<div class="flex items-end gap-2">
+<span class="font-heading-md text-heading-md tabular-nums text-on-background">S$2,340</span>
+<span class="font-caption-xs text-caption-xs text-outline tabular-nums line-through mb-1">S$1,800</span>
+</div>
+</div>
+<!-- Sparkline placeholder -->
+<div class="w-16 h-8 flex flex-col justify-center">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 40 20">
+<path d="M0 15 Q 10 15, 20 10 T 40 5" fill="none" stroke="#2a78d6" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Inline script for micro-interactions and math simulation -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simulate number tweening
+            const tweenElement = (id, start, end, prefix = '', duration = 420) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                
+                const startTime = performance.now();
+                
+                const animate = (currentTime) => {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    // Ease out cubic
+                    const easeOut = 1 - Math.pow(1 - progress, 3);
+                    
+                    const currentVal = Math.round(start + (end - start) * easeOut);
+                    
+                    // Format with commas if over 999
+                    const formatted = currentVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                    el.textContent = `${prefix}${formatted}`;
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(animate);
+                    }
+                };
+                
+                requestAnimationFrame(animate);
+            };
+
+            // Trigger tweens after a tiny delay for visual effect
+            setTimeout(() => {
+                tweenElement('stat-savings', 1800, 2340, 'S$');
+                tweenElement('stat-nw', 198000, 214800, 'S$');
+            }, 300);
+        });
+    </script>
+</body></html>
